@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="light dark"><title>Instructions courantes et flags — ASM · Révisions EPITA</title><link rel="icon" type="image/svg+xml" href="/epita-revision-site/favicon.svg"><script>
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('epita-rev:settings:v1') || '{}');
+          var t = s.theme || 'auto';
+          var d = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = d ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/epita-revision-site/_astro/Base.B86m-PQo.css"></head><body><a class="skip" href="#contenu">Aller au contenu</a><header class="topbar"><a class="brand" href="/epita-revision-site/"><span aria-hidden="true">📚</span><span>Révisions EPITA</span></a><nav class="topnav" aria-label="Navigation principale"><a href="/epita-revision-site/matieres/" aria-current="page">Matières</a><a href="/epita-revision-site/revoir/">À revoir <span class="count" data-err-count></span></a><a href="/epita-revision-site/reglages/" aria-label="Réglages"><span class="nav-ico" aria-hidden="true">⚙️</span><span class="nav-lbl">Réglages</span></a></nav><form class="topsearch" action="/epita-revision-site/recherche/" role="search"><input type="search" name="q" placeholder="Rechercher…" aria-label="Rechercher dans le site"></form><a class="icon-btn search-link" href="/epita-revision-site/recherche/" aria-label="Rechercher">🔍</a><button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème" title="Thème : auto / clair / sombre">◐</button></header><main id="contenu"><div class="subject-layout" style="--matiere:#dc2626"><aside class="sidenav" data-sidenav><button type="button" class="sidenav-toggle" aria-expanded="false" data-sidenav-toggle>☰ ASM : sommaire</button><nav class="sidenav-body" aria-label="Sommaire ASM"><a class="sidenav-title" href="/epita-revision-site/matieres/asm/"><span class="dot"></span><span>ASM<small>Assembleur</small></span></a><section><h3>Bases : outils, syntaxe, registres, instructions</h3><ul><li><a href="/epita-revision-site/matieres/asm/documentation-outils/" data-notion-id="asm/documentation-outils">Documentation et outils</a></li><li><a href="/epita-revision-site/matieres/asm/syntaxe-att-intel/" data-notion-id="asm/syntaxe-att-intel">Syntaxes AT&amp;T et Intel</a></li><li><a href="/epita-revision-site/matieres/asm/registres/" data-notion-id="asm/registres">Registres x86-64 et tailles</a></li><li><a href="/epita-revision-site/matieres/asm/adressage/" data-notion-id="asm/adressage">Modes d&#39;adressage et lea</a></li><li><a href="/epita-revision-site/matieres/asm/instructions-flags/" data-notion-id="asm/instructions-flags" aria-current="page">Instructions courantes et flags</a></li><li><a href="/epita-revision-site/matieres/asm/directives-gas/" data-notion-id="asm/directives-gas">Structure d&#39;un programme et directives GNU as</a></li></ul></section><section><h3>ABI System V : appels de fonction et syscalls</h3><ul><li><a href="/epita-revision-site/matieres/asm/convention-appel/" data-notion-id="asm/convention-appel">Convention d&#39;appel System V (arguments et retour)</a></li><li><a href="/epita-revision-site/matieres/asm/registres-preserves/" data-notion-id="asm/registres-preserves">Registres préservés (callee-saved / caller-saved)</a></li><li><a href="/epita-revision-site/matieres/asm/syscalls/" data-notion-id="asm/syscalls">Appels système Linux (syscall)</a></li><li><a href="/epita-revision-site/matieres/asm/initialisation-processus/" data-notion-id="asm/initialisation-processus">Démarrage d&#39;un processus (_start, argc, argv, envp)</a></li></ul></section><section><h3>La pile : call/ret, stack frame, arguments</h3><ul><li><a href="/epita-revision-site/matieres/asm/pile-call-ret/" data-notion-id="asm/pile-call-ret">La pile, push/pop et call/ret</a></li><li><a href="/epita-revision-site/matieres/asm/stack-frame/" data-notion-id="asm/stack-frame">Stack frame, prologue et épilogue</a></li><li><a href="/epita-revision-site/matieres/asm/arguments-pile/" data-notion-id="asm/arguments-pile">Arguments sur la pile et structures</a></li></ul></section><section><h3>S'entraîner</h3><ul><li><a href="/epita-revision-site/matieres/asm/quiz/bases/">🧩 Bases : syntaxe, registres, adressage, flags</a></li><li><a href="/epita-revision-site/matieres/asm/quiz/abi/">🧩 ABI System V et syscalls</a></li><li><a href="/epita-revision-site/matieres/asm/quiz/pile/">🧩 La pile : call/ret, stack frame, arguments</a></li><li><a href="/epita-revision-site/matieres/asm/examens/qcm-blanc-1/">⏱ QCM blanc n° 1</a></li></ul></section></nav></aside><div class="subject-main"><article class="notion" data-pagefind-body data-pagefind-filter="Matière:ASM"><header class="page-head"><p class="eyebrow"><a href="/epita-revision-site/matieres/asm/">ASM</a> · Bases : outils, syntaxe, registres, instructions</p><h1>Instructions courantes et flags</h1><p class="lead">Les instructions de base (mov, add, sub, imul, div, logique, décalages, cmp, test, sauts) et leur effet sur CF, ZF, SF, OF, avec les sauts signés et non signés.</p><p class="sources"><span class="muted small">Sources :</span><cite class="src ">📄 CM 1 Introduction, slides 19-24</cite><cite class="src ">📄 CM 3 Stack, slide 18</cite><cite class="src ">📄 Intel SDM Vol. 1, 3.4.3 et annexe B</cite><cite class="src ">📄 Intel SDM Vol. 2 (pages des instructions)</cite></p></header><div class="md"><details class="sec" open><summary><h2 id="les-quatre-flags-à-connaître">Les quatre flags à connaître</h2></summary>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Nom</th>
+<th>Mis à 1 quand…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CF</strong></td>
+<td>Carry</td>
+<td>retenue ou emprunt sur le bit de poids fort : <strong>dépassement non signé</strong></td>
+</tr>
+<tr>
+<td><strong>ZF</strong></td>
+<td>Zero</td>
+<td>le résultat vaut 0</td>
+</tr>
+<tr>
+<td><strong>SF</strong></td>
+<td>Sign</td>
+<td>le bit de poids fort du résultat vaut 1 (résultat négatif en signé)</td>
+</tr>
+<tr>
+<td><strong>OF</strong></td>
+<td>Overflow</td>
+<td>le résultat signé ne tient pas : <strong>dépassement signé</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Ils sont dans le registre RFLAGS, avec PF (parité de l’octet bas), AF (retenue auxiliaire) et DF (direction). <cite class="src">📄 Intel SDM Vol. 1, 3.4.3.1 Status Flags</cite></p>
+<aside class="callout callout-exemple">
+<p class="callout-title">✏️ Calculer les flags sur 8 bits</p>
+<table>
+<thead>
+<tr>
+<th>Opération</th>
+<th>Résultat</th>
+<th>CF</th>
+<th>ZF</th>
+<th>SF</th>
+<th>OF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x7F + 0x01</code> (127 + 1)</td>
+<td><code>0x80</code></td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td><strong>1</strong> (127 + 1 ne tient pas en signé)</td>
+</tr>
+<tr>
+<td><code>0xFF + 0x01</code> (255 + 1)</td>
+<td><code>0x00</code></td>
+<td><strong>1</strong></td>
+<td>1</td>
+<td>0</td>
+<td>0 (−1 + 1 = 0 en signé)</td>
+</tr>
+<tr>
+<td><code>0x80 + 0x80</code></td>
+<td><code>0x00</code></td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1 (−128 − 128)</td>
+</tr>
+<tr>
+<td><code>0x05 - 0x07</code></td>
+<td><code>0xFE</code></td>
+<td><strong>1</strong> (emprunt)</td>
+<td>0</td>
+<td>1</td>
+<td>0 (5 − 7 = −2)</td>
+</tr>
+</tbody>
+</table>
+<p>Règle pratique : OF = 1 si on additionne deux nombres de même signe et que le signe du résultat change. <cite class="src">📄 Intel SDM Vol. 1, 3.4.3.1</cite></p>
+</aside>
+</details><details class="sec"><summary><h2 id="effet-des-instructions-sur-les-flags">Effet des instructions sur les flags</h2></summary>
+<table>
+<thead>
+<tr>
+<th>Instruction (AT&#x26;T)</th>
+<th>Effet</th>
+<th>Flags</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mov src, dst</code></td>
+<td>copie</td>
+<td><strong>aucun</strong></td>
+</tr>
+<tr>
+<td><code>lea mem, reg</code></td>
+<td>adresse calculée</td>
+<td><strong>aucun</strong></td>
+</tr>
+<tr>
+<td><code>push</code>, <code>pop</code>, <code>call</code>, <code>ret</code>, <code>jmp</code></td>
+<td>pile / saut</td>
+<td>aucun</td>
+</tr>
+<tr>
+<td><code>add src, dst</code> / <code>sub src, dst</code></td>
+<td><code>dst ± src</code></td>
+<td>CF, ZF, SF, OF (et PF, AF)</td>
+</tr>
+<tr>
+<td><code>inc dst</code> / <code>dec dst</code></td>
+<td><code>dst ± 1</code></td>
+<td>ZF, SF, OF… <strong>CF inchangé</strong></td>
+</tr>
+<tr>
+<td><code>neg dst</code></td>
+<td><code>-dst</code></td>
+<td>CF = 0 si <code>dst</code> valait 0, sinon 1</td>
+</tr>
+<tr>
+<td><code>cmp src, dst</code></td>
+<td>calcule <code>dst - src</code> sans le ranger</td>
+<td>comme <code>sub</code></td>
+</tr>
+<tr>
+<td><code>and</code>, <code>or</code>, <code>xor</code></td>
+<td>logique bit à bit</td>
+<td><strong>CF = OF = 0</strong>, ZF, SF selon le résultat</td>
+</tr>
+<tr>
+<td><code>test src, dst</code></td>
+<td><code>dst AND src</code> sans le ranger</td>
+<td>CF = OF = 0, ZF, SF</td>
+</tr>
+<tr>
+<td><code>not dst</code></td>
+<td>complément</td>
+<td><strong>aucun</strong></td>
+</tr>
+<tr>
+<td><code>shl</code>/<code>sal</code>, <code>shr</code>, <code>sar</code></td>
+<td>décalages</td>
+<td>CF = dernier bit sorti</td>
+</tr>
+<tr>
+<td><code>imul src, dst</code></td>
+<td><code>dst *= src</code> (tronqué)</td>
+<td>CF = OF = 1 si troncature</td>
+</tr>
+<tr>
+<td><code>mul src</code> / <code>imul src</code></td>
+<td><code>%rdx:%rax = %rax × src</code></td>
+<td>CF = OF = 1 si la moitié haute est utile</td>
+</tr>
+<tr>
+<td><code>div src</code> / <code>idiv src</code></td>
+<td><code>%rdx:%rax ÷ src</code> → quotient <code>%rax</code>, reste <code>%rdx</code></td>
+<td>indéfinis</td>
+</tr>
+</tbody>
+</table>
+<p><cite class="src">📄 Intel SDM Vol. 2, pages ADD, SUB, INC, DEC, NEG, CMP, AND, TEST, NOT, SAL/SAR/SHL/SHR, IMUL, MUL, DIV, IDIV, LEA, MOV</cite></p>
+<aside class="callout callout-piege">
+<p class="callout-title">🪤 Préparer une division</p>
+<p><code>div</code>/<code>idiv</code> divisent le nombre 128 bits <code>%rdx:%rax</code>. Avant <code>idivq</code>, étendre le signe avec <code>cqto</code> ; avant <code>divq</code>, mettre <code>%rdx</code> à 0. Diviser par 0 (ou un quotient trop grand) déclenche une exception #DE. <cite class="src">📄 Intel SDM Vol. 2, DIV et IDIV</cite></p>
+</aside>
+</details><details class="sec"><summary><h2 id="comparer-puis-sauter">Comparer puis sauter</h2></summary>
+<aside class="callout callout-formule">
+<p class="callout-title">∑ cmp en AT&#x26;T</p>
+<p><code>cmp %rsi, %rdi</code> calcule <strong><code>rdi - rsi</code></strong> et positionne les flags. <code>jg L</code> saute alors si <strong><code>rdi > rsi</code></strong> (on lit « destination <em>condition</em> source »). <cite class="src">📄 Intel SDM Vol. 2, CMP</cite></p>
+</aside>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Signé</th>
+<th>Non signé</th>
+<th>Flags testés</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>égal / différent</td>
+<td><code>je</code> / <code>jne</code> (<code>jz</code>/<code>jnz</code>)</td>
+<td>idem</td>
+<td>ZF = 1 / ZF = 0</td>
+</tr>
+<tr>
+<td><code>dst &#x3C; src</code></td>
+<td><code>jl</code></td>
+<td><code>jb</code></td>
+<td>SF ≠ OF / CF = 1</td>
+</tr>
+<tr>
+<td><code>dst ≤ src</code></td>
+<td><code>jle</code></td>
+<td><code>jbe</code></td>
+<td>ZF = 1 ou SF ≠ OF / CF = 1 ou ZF = 1</td>
+</tr>
+<tr>
+<td><code>dst > src</code></td>
+<td><code>jg</code></td>
+<td><code>ja</code></td>
+<td>ZF = 0 et SF = OF / CF = 0 et ZF = 0</td>
+</tr>
+<tr>
+<td><code>dst ≥ src</code></td>
+<td><code>jge</code></td>
+<td><code>jae</code></td>
+<td>SF = OF / CF = 0</td>
+</tr>
+<tr>
+<td>autres</td>
+<td><code>js</code>, <code>jns</code>, <code>jo</code>, <code>jno</code></td>
+<td><code>jc</code>, <code>jnc</code></td>
+<td>SF, OF, CF</td>
+</tr>
+</tbody>
+</table>
+<p><cite class="src">📄 Intel SDM Vol. 2, Jcc</cite> <cite class="src">📄 Intel SDM Vol. 1, annexe B, EFLAGS Condition Codes</cite></p>
+<aside class="callout callout-tip">
+<p class="callout-title">💡 Mnémotechnique</p>
+<p><strong>L</strong>ess / <strong>G</strong>reater = signé ; <strong>B</strong>elow / <strong>A</strong>bove = non signé. Les mêmes suffixes servent pour <code>setcc</code> (met un octet à 0 ou 1) et <code>cmovcc</code> (mouvement conditionnel). <cite class="src">📄 Intel SDM Vol. 2, SETcc et CMOVcc</cite></p>
+</aside>
+<aside class="callout callout-exemple">
+<p class="callout-title">✏️ Where is Waldo 2 (CM 3)</p>
+<p><code>if (a > b) return waldo; else return d;</code> compilé en <code>-O0</code> :</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="asm"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">mov</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  -</span><span style="color:#005CC5;--shiki-dark:#79B8FF">0x4</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(%</span><span style="color:#005CC5;--shiki-dark:#79B8FF">rbp</span><span style="color:#24292E;--shiki-dark:#E1E4E8">), %</span><span style="color:#005CC5;--shiki-dark:#79B8FF">eax</span><span style="color:#6A737D;--shiki-dark:#6A737D">     # eax = a</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">cmp</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  -</span><span style="color:#005CC5;--shiki-dark:#79B8FF">0x8</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(%</span><span style="color:#005CC5;--shiki-dark:#79B8FF">rbp</span><span style="color:#24292E;--shiki-dark:#E1E4E8">), %</span><span style="color:#005CC5;--shiki-dark:#79B8FF">eax</span><span style="color:#6A737D;--shiki-dark:#6A737D">     # flags de a - b</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">jle</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  .Lelse              </span><span style="color:#6A737D;--shiki-dark:#6A737D"> # condition inverse : si a &#x3C;= b, aller au else</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">mov</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  -</span><span style="color:#005CC5;--shiki-dark:#79B8FF">0xc</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(%</span><span style="color:#005CC5;--shiki-dark:#79B8FF">rbp</span><span style="color:#24292E;--shiki-dark:#E1E4E8">), %</span><span style="color:#005CC5;--shiki-dark:#79B8FF">eax</span><span style="color:#6A737D;--shiki-dark:#6A737D">     # return waldo</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">jmp</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  .Lfin</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Lelse:</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">mov</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  -</span><span style="color:#005CC5;--shiki-dark:#79B8FF">0x10</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(%</span><span style="color:#005CC5;--shiki-dark:#79B8FF">rbp</span><span style="color:#24292E;--shiki-dark:#E1E4E8">), %</span><span style="color:#005CC5;--shiki-dark:#79B8FF">eax</span><span style="color:#6A737D;--shiki-dark:#6A737D">    # return d</span></span></code></pre>
+<p>Le compilateur teste la <strong>condition inverse</strong> (<code>jle</code> pour <code>a > b</code>) pour sauter par-dessus le bloc « then ». <cite class="src">📄 CM 3, slide 18</cite></p>
+</aside>
+<aside class="callout callout-exemple">
+<p class="callout-title">✏️ Boucle</p>
+<p><code>for (int i = 0; i &#x3C;= 5; i++)</code> en -O0</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="asm"><code><span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    movl </span><span style="color:#005CC5;--shiki-dark:#79B8FF">$0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, -</span><span style="color:#005CC5;--shiki-dark:#79B8FF">4</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(%</span><span style="color:#005CC5;--shiki-dark:#79B8FF">rbp</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)      </span><span style="color:#6A737D;--shiki-dark:#6A737D"> # i = 0</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    jmp</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  .Ltest</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Lcorps:</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    ...                    </span><span style="color:#6A737D;--shiki-dark:#6A737D"> # puts("Hello")</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    addl </span><span style="color:#005CC5;--shiki-dark:#79B8FF">$1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, -</span><span style="color:#005CC5;--shiki-dark:#79B8FF">4</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(%</span><span style="color:#005CC5;--shiki-dark:#79B8FF">rbp</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)      </span><span style="color:#6A737D;--shiki-dark:#6A737D"> # i++</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">Ltest:</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    cmpl </span><span style="color:#005CC5;--shiki-dark:#79B8FF">$5</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, -</span><span style="color:#005CC5;--shiki-dark:#79B8FF">4</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(%</span><span style="color:#005CC5;--shiki-dark:#79B8FF">rbp</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)      </span><span style="color:#6A737D;--shiki-dark:#6A737D"> # i - 5</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    jle</span><span style="color:#24292E;--shiki-dark:#E1E4E8">  .Lcorps           </span><span style="color:#6A737D;--shiki-dark:#6A737D"> # tant que i &#x3C;= 5</span></span></code></pre>
+<p><cite class="src">📄 CM 1, slide 21</cite></p>
+</aside>
+<aside class="callout callout-verif">
+<p class="callout-title">⚠️ À vérifier</p>
+<p>Les listings des démos Godbolt du CM 1 ne sont pas dans le PDF (seul le code C y est). Le listing ci-dessus est la forme typique produite par gcc en <code>-O0</code>, pas une copie de la slide.</p>
+</aside>
+</details><details class="sec"><summary><h2 id="test-dun-registre">Test d’un registre</h2></summary>
+<p><code>test %rax, %rax</code> puis <code>je</code>/<code>jz</code> : saute si <code>%rax == 0</code> (ZF = 1), sans modifier <code>%rax</code>. <code>js</code> après <code>test</code> saute si <code>%rax</code> est négatif. C’est l’idiome pour tester un retour de syscall (négatif = erreur). <cite class="src">📄 Intel SDM Vol. 2, TEST</cite> <cite class="src">📄 CM 2, slide 14</cite></p>
+<aside class="callout callout-exam">
+<p class="callout-title">🎯 Va chercher dans le Vol. 2</p>
+<p>Chaque page d’instruction a une section <strong>« Flags Affected »</strong> : c’est elle qu’il faut lire pour une question « quels flags modifie X ? ». Exemples classiques : <code>inc</code> ne touche pas CF ; <code>mov</code>, <code>lea</code>, <code>not</code> ne touchent aucun flag ; <code>and</code>/<code>or</code>/<code>xor</code>/<code>test</code> mettent CF et OF à 0. <cite class="src">📄 Intel SDM Vol. 2, INC, NOT, AND</cite></p>
+</aside></details></div><footer class="notion-foot" data-pagefind-ignore><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="Z2tTUOM" data-preact-island-id="1" component-url="/epita-revision-site/_astro/MarkSeen.BVvE4BYt.js" component-export="default" renderer-url="/epita-revision-site/_astro/client.DtuSXITU.js" props="{&quot;id&quot;:[0,&quot;asm/instructions-flags&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;MarkSeen&quot;,&quot;value&quot;:true}" await-children><span class="markseen-placeholder"></span><!--astro:end--></astro-island><p class="row wrap"><span class="muted">S'entraîner :</span><a class="btn small" href="/epita-revision-site/matieres/asm/quiz/bases/">🧩 Bases : syntaxe, registres, adressage, flags</a></p><nav class="prevnext" aria-label="Notions voisines"><a href="/epita-revision-site/matieres/asm/adressage/">← Modes d&#39;adressage et lea</a><a href="/epita-revision-site/matieres/asm/directives-gas/">Structure d&#39;un programme et directives GNU as →</a></nav></footer></article></div><aside class="toc" aria-label="Sur cette page"><p class="toc-title">Sur cette page</p><ul><li class="d2"><a href="#les-quatre-flags-à-connaître">Les quatre flags à connaître</a></li><li class="d2"><a href="#effet-des-instructions-sur-les-flags">Effet des instructions sur les flags</a></li><li class="d2"><a href="#comparer-puis-sauter">Comparer puis sauter</a></li><li class="d2"><a href="#test-dun-registre">Test d’un registre</a></li></ul><button type="button" class="btn small ghost" data-toggle-all>Tout déplier</button></aside></div></main><footer class="foot"><p>Synthèses personnelles à partir des cours EPITA (slides, TD, TP, enregistrements). Chaque point cite sa source ; ⚠️ = à vérifier.</p></footer><script type="module" src="/epita-revision-site/_astro/Base.astro_astro_type_script_index_0_lang.Bx4MfTGQ.js"></script></body></html><script type="module">var e=document.querySelector(`[data-sidenav]`),t=document.querySelector(`[data-sidenav-toggle]`);t?.addEventListener(`click`,()=>{let n=e?.classList.toggle(`open`)??!1;t.setAttribute(`aria-expanded`,String(n))});var n=()=>{let e=decodeURIComponent(location.hash.slice(1)),t=e?document.getElementById(e):null;if(!t)return;let n=t.closest(`details`);for(;n;)n.open=!0,n=n.parentElement?.closest(`details`)??null;t.scrollIntoView()};window.addEventListener(`hashchange`,n),n();var r=document.querySelector(`[data-toggle-all]`);r?.addEventListener(`click`,()=>{let e=[...document.querySelectorAll(`details.sec`)],t=!e.every(e=>e.open);e.forEach(e=>e.open=t),r.textContent=t?`Tout replier`:`Tout déplier`});</script>

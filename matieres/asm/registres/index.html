@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="light dark"><title>Registres x86-64 et tailles — ASM · Révisions EPITA</title><link rel="icon" type="image/svg+xml" href="/epita-revision-site/favicon.svg"><script>
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('epita-rev:settings:v1') || '{}');
+          var t = s.theme || 'auto';
+          var d = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = d ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/epita-revision-site/_astro/Base.B86m-PQo.css"></head><body><a class="skip" href="#contenu">Aller au contenu</a><header class="topbar"><a class="brand" href="/epita-revision-site/"><span aria-hidden="true">📚</span><span>Révisions EPITA</span></a><nav class="topnav" aria-label="Navigation principale"><a href="/epita-revision-site/matieres/" aria-current="page">Matières</a><a href="/epita-revision-site/revoir/">À revoir <span class="count" data-err-count></span></a><a href="/epita-revision-site/reglages/" aria-label="Réglages"><span class="nav-ico" aria-hidden="true">⚙️</span><span class="nav-lbl">Réglages</span></a></nav><form class="topsearch" action="/epita-revision-site/recherche/" role="search"><input type="search" name="q" placeholder="Rechercher…" aria-label="Rechercher dans le site"></form><a class="icon-btn search-link" href="/epita-revision-site/recherche/" aria-label="Rechercher">🔍</a><button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème" title="Thème : auto / clair / sombre">◐</button></header><main id="contenu"><div class="subject-layout" style="--matiere:#dc2626"><aside class="sidenav" data-sidenav><button type="button" class="sidenav-toggle" aria-expanded="false" data-sidenav-toggle>☰ ASM : sommaire</button><nav class="sidenav-body" aria-label="Sommaire ASM"><a class="sidenav-title" href="/epita-revision-site/matieres/asm/"><span class="dot"></span><span>ASM<small>Assembleur</small></span></a><section><h3>Bases : outils, syntaxe, registres, instructions</h3><ul><li><a href="/epita-revision-site/matieres/asm/documentation-outils/" data-notion-id="asm/documentation-outils">Documentation et outils</a></li><li><a href="/epita-revision-site/matieres/asm/syntaxe-att-intel/" data-notion-id="asm/syntaxe-att-intel">Syntaxes AT&amp;T et Intel</a></li><li><a href="/epita-revision-site/matieres/asm/registres/" data-notion-id="asm/registres" aria-current="page">Registres x86-64 et tailles</a></li><li><a href="/epita-revision-site/matieres/asm/adressage/" data-notion-id="asm/adressage">Modes d&#39;adressage et lea</a></li><li><a href="/epita-revision-site/matieres/asm/instructions-flags/" data-notion-id="asm/instructions-flags">Instructions courantes et flags</a></li><li><a href="/epita-revision-site/matieres/asm/directives-gas/" data-notion-id="asm/directives-gas">Structure d&#39;un programme et directives GNU as</a></li></ul></section><section><h3>ABI System V : appels de fonction et syscalls</h3><ul><li><a href="/epita-revision-site/matieres/asm/convention-appel/" data-notion-id="asm/convention-appel">Convention d&#39;appel System V (arguments et retour)</a></li><li><a href="/epita-revision-site/matieres/asm/registres-preserves/" data-notion-id="asm/registres-preserves">Registres préservés (callee-saved / caller-saved)</a></li><li><a href="/epita-revision-site/matieres/asm/syscalls/" data-notion-id="asm/syscalls">Appels système Linux (syscall)</a></li><li><a href="/epita-revision-site/matieres/asm/initialisation-processus/" data-notion-id="asm/initialisation-processus">Démarrage d&#39;un processus (_start, argc, argv, envp)</a></li></ul></section><section><h3>La pile : call/ret, stack frame, arguments</h3><ul><li><a href="/epita-revision-site/matieres/asm/pile-call-ret/" data-notion-id="asm/pile-call-ret">La pile, push/pop et call/ret</a></li><li><a href="/epita-revision-site/matieres/asm/stack-frame/" data-notion-id="asm/stack-frame">Stack frame, prologue et épilogue</a></li><li><a href="/epita-revision-site/matieres/asm/arguments-pile/" data-notion-id="asm/arguments-pile">Arguments sur la pile et structures</a></li></ul></section><section><h3>S'entraîner</h3><ul><li><a href="/epita-revision-site/matieres/asm/quiz/bases/">🧩 Bases : syntaxe, registres, adressage, flags</a></li><li><a href="/epita-revision-site/matieres/asm/quiz/abi/">🧩 ABI System V et syscalls</a></li><li><a href="/epita-revision-site/matieres/asm/quiz/pile/">🧩 La pile : call/ret, stack frame, arguments</a></li><li><a href="/epita-revision-site/matieres/asm/examens/qcm-blanc-1/">⏱ QCM blanc n° 1</a></li></ul></section></nav></aside><div class="subject-main"><article class="notion" data-pagefind-body data-pagefind-filter="Matière:ASM"><header class="page-head"><p class="eyebrow"><a href="/epita-revision-site/matieres/asm/">ASM</a> · Bases : outils, syntaxe, registres, instructions</p><h1>Registres x86-64 et tailles</h1><p class="lead">Les 16 registres généraux et leurs sous-registres (64, 32, 16, 8 bits), %rip, RFLAGS, %xmm0-15, et la règle d&#39;extension à zéro des écritures 32 bits.</p><p class="sources"><span class="muted small">Sources :</span><cite class="src ">📄 CM 2 ABI, slides 6-12</cite><cite class="src ">📄 CM 3 Stack, slides 6 et 10</cite><cite class="src ">📄 ABI System V AMD64, 3.2.1 (Figure 3.4)</cite><cite class="src ">📄 Intel SDM Vol. 1, 3.4</cite></p></header><div class="md"><details class="sec" open><summary><h2 id="les-registres-généraux-gpr">Les registres généraux (GPR)</h2></summary>
+<p>En mode 64 bits, il y a <strong>16 registres généraux de 64 bits</strong>. Chacun a des sous-registres qui désignent ses bits de poids faible. <cite class="src">📄 Intel SDM Vol. 1, 3.4.1.1</cite></p>
+<table>
+<thead>
+<tr>
+<th>64 bits</th>
+<th>32 bits</th>
+<th>16 bits</th>
+<th>8 bits (bas)</th>
+<th>Rôle ABI principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%rax</code></td>
+<td><code>%eax</code></td>
+<td><code>%ax</code></td>
+<td><code>%al</code> (+ <code>%ah</code>)</td>
+<td>valeur de retour ; <code>%al</code> = nb de registres vectoriels (variadique) ; numéro de syscall</td>
+</tr>
+<tr>
+<td><code>%rbx</code></td>
+<td><code>%ebx</code></td>
+<td><code>%bx</code></td>
+<td><code>%bl</code> (+ <code>%bh</code>)</td>
+<td>préservé par l’appelé</td>
+</tr>
+<tr>
+<td><code>%rcx</code></td>
+<td><code>%ecx</code></td>
+<td><code>%cx</code></td>
+<td><code>%cl</code> (+ <code>%ch</code>)</td>
+<td>4e argument</td>
+</tr>
+<tr>
+<td><code>%rdx</code></td>
+<td><code>%edx</code></td>
+<td><code>%dx</code></td>
+<td><code>%dl</code> (+ <code>%dh</code>)</td>
+<td>3e argument, 2e registre de retour</td>
+</tr>
+<tr>
+<td><code>%rsi</code></td>
+<td><code>%esi</code></td>
+<td><code>%si</code></td>
+<td><code>%sil</code></td>
+<td>2e argument</td>
+</tr>
+<tr>
+<td><code>%rdi</code></td>
+<td><code>%edi</code></td>
+<td><code>%di</code></td>
+<td><code>%dil</code></td>
+<td>1er argument</td>
+</tr>
+<tr>
+<td><code>%rbp</code></td>
+<td><code>%ebp</code></td>
+<td><code>%bp</code></td>
+<td><code>%bpl</code></td>
+<td>préservé ; pointeur de cadre (optionnel)</td>
+</tr>
+<tr>
+<td><code>%rsp</code></td>
+<td><code>%esp</code></td>
+<td><code>%sp</code></td>
+<td><code>%spl</code></td>
+<td>pointeur de pile</td>
+</tr>
+<tr>
+<td><code>%r8</code> à <code>%r15</code></td>
+<td><code>%r8d</code>…</td>
+<td><code>%r8w</code>…</td>
+<td><code>%r8b</code>…</td>
+<td><code>%r8</code>, <code>%r9</code> : 5e et 6e arguments</td>
+</tr>
+</tbody>
+</table>
+<p><cite class="src">📄 Intel SDM Vol. 1, 3.4.1.1</cite> <cite class="src">📄 ABI System V AMD64, 3.2.1, Figure 3.4</cite></p>
+<aside class="callout callout-exemple">
+<p class="callout-title">✏️ Sous-registres dans le cours</p>
+<p>Pour 7 arguments <code>int</code>, le compilateur utilise <code>%edi, %esi, %edx, %ecx, %r8d, %r9d</code> : la version 32 bits de chaque registre, car un <code>int</code> fait 4 octets. <cite class="src">📄 CM 2, slide 11</cite> <cite class="src src-audio">🎧 audio 2026-11-17 17:42</cite></p>
+</aside>
+</details><details class="sec"><summary><h2 id="autres-registres">Autres registres</h2></summary>
+<ul>
+<li><code>%rip</code> : pointeur d’instruction (adresse de la prochaine instruction). <code>call</code> l’empile, <code>ret</code> le dépile. <cite class="src">📄 CM 3, slide 6</cite></li>
+<li><code>RFLAGS</code> : registre d’état (flags CF, ZF, SF, OF, PF, AF, DF…). Voir la fiche « Instructions et flags ». <cite class="src">📄 Intel SDM Vol. 1, 3.4.3</cite></li>
+<li><code>%xmm0</code> à <code>%xmm15</code> : registres vectoriels de 128 bits (SSE), utilisés pour les flottants <code>float</code> et <code>double</code>. <cite class="src">📄 CM 2, slide 6</cite></li>
+</ul>
+<aside class="callout callout-def">
+<p class="callout-title">📖 Pourquoi</p>
+<p><code>%xmm</code> pour les flottants
+La classe SSE de l’ABI regroupe les types qui tiennent dans un registre vectoriel (<code>float</code>, <code>double</code>) ; ils sont passés dans <code>%xmm0</code> à <code>%xmm7</code> et retournés dans <code>%xmm0</code>, <code>%xmm1</code>. <cite class="src">📄 CM 2, slides 6-8</cite> <cite class="src">📄 ABI System V AMD64, 3.2.3</cite></p>
+</aside>
+</details><details class="sec"><summary><h2 id="la-règle-dextension-à-zéro">La règle d’extension à zéro</h2></summary>
+<aside class="callout callout-formule">
+<p class="callout-title">∑ Écrire dans un sous-registre</p>
+<ul>
+<li>Écrire dans un registre <strong>32 bits</strong> (<code>%eax</code>, <code>%r8d</code>) <strong>met à zéro les 32 bits de poids fort</strong> du registre 64 bits.</li>
+<li>Écrire dans un registre <strong>8 ou 16 bits</strong> (<code>%al</code>, <code>%ax</code>) <strong>ne modifie pas</strong> les autres bits.</li>
+</ul>
+<p><cite class="src">📄 Intel SDM Vol. 1, 3.4.1.1</cite></p>
+</aside>
+<aside class="callout callout-exemple">
+<p class="callout-title">✏️ Exemple</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="asm"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">movq</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> $-</span><span style="color:#005CC5;--shiki-dark:#79B8FF">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, %</span><span style="color:#005CC5;--shiki-dark:#79B8FF">rax</span><span style="color:#6A737D;--shiki-dark:#6A737D">      # rax = 0xFFFFFFFFFFFFFFFF</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">movl </span><span style="color:#005CC5;--shiki-dark:#79B8FF">$1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, %</span><span style="color:#005CC5;--shiki-dark:#79B8FF">eax</span><span style="color:#6A737D;--shiki-dark:#6A737D">       # rax = 0x0000000000000001 (haut remis à 0)</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">movq</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> $-</span><span style="color:#005CC5;--shiki-dark:#79B8FF">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, %</span><span style="color:#005CC5;--shiki-dark:#79B8FF">rax</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">movw </span><span style="color:#005CC5;--shiki-dark:#79B8FF">$1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, %</span><span style="color:#005CC5;--shiki-dark:#79B8FF">ax</span><span style="color:#6A737D;--shiki-dark:#6A737D">        # rax = 0xFFFFFFFFFFFF0001 (haut conservé)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">movb </span><span style="color:#005CC5;--shiki-dark:#79B8FF">$0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, %</span><span style="color:#005CC5;--shiki-dark:#79B8FF">al</span><span style="color:#6A737D;--shiki-dark:#6A737D">        # rax = 0xFFFFFFFFFFFF0000</span></span></code></pre>
+<p><cite class="src">📄 Intel SDM Vol. 1, 3.4.1.1</cite></p>
+</aside>
+<aside class="callout callout-tip">
+<p class="callout-title">💡 Idiome de mise à zéro</p>
+<p><code>xorl %eax, %eax</code> met <code>%rax</code> entier à zéro (XOR avec soi-même = 0, et l’écriture 32 bits efface le haut). C’est la façon la plus courante de passer <code>%al = 0</code> avant <code>call printf</code>. <cite class="src">📄 CM 2, slide 13</cite> <cite class="src">📄 Intel SDM Vol. 2, XOR</cite></p>
+</aside>
+<aside class="callout callout-piege">
+<p class="callout-title">🪤 Registres 8 bits hauts et REX</p>
+<p><code>%ah, %bh, %ch, %dh</code> (bits 8 à 15) ne peuvent pas être utilisés dans une instruction qui a un préfixe REX, donc pas avec <code>%sil, %dil, %spl, %bpl</code> ni <code>%r8b</code>–<code>%r15b</code>. <cite class="src">📄 Intel SDM Vol. 1, 3.4.1.1</cite></p>
+</aside>
+</details><details class="sec"><summary><h2 id="tailles-des-types-c-abi">Tailles des types C (ABI)</h2></summary>
+<table>
+<thead>
+<tr>
+<th>Type C</th>
+<th><code>sizeof</code></th>
+<th>Alignement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>char</code></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>short</code></td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>int</code></td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>long</code>, <code>long long</code>, pointeur</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>long double</code>, <code>__int128</code></td>
+<td>16</td>
+<td>16</td>
+</tr>
+</tbody>
+</table>
+<p><cite class="src">📄 ABI System V AMD64, 3.1.2, Figure 3.1</cite></p>
+<aside class="callout callout-piege">
+<p class="callout-title">🪤 Bits de poids fort des petits arguments</p>
+<p>Pour un argument de classe INTEGER plus petit que 64 bits (<code>char</code>, <code>short</code>, <code>int</code>), les bits au-delà de sa taille sont <strong>non spécifiés</strong> : c’est à la fonction appelée d’étendre (<code>movslq</code>, <code>movzbl</code>…) si elle a besoin de la valeur sur 64 bits. Seul cas particulier : un <code>_Bool</code> est significatif sur ses 8 bits de poids faible. <cite class="src">📄 ABI System V AMD64, 3.2.3</cite></p>
+</aside>
+<aside class="callout callout-exam">
+<p class="callout-title">🎯 Conseil examen</p>
+<p>« Quel registre 32 bits correspond à <code>%r9</code> ? » → <code>%r9d</code>. « Combien d’octets fait un <code>long</code> ? » → 8 (chercher Figure 3.1 de l’ABI). <cite class="src">📄 ABI System V AMD64, 3.1.2, Figure 3.1</cite></p>
+</aside></details></div><footer class="notion-foot" data-pagefind-ignore><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="Z1eX4f0" data-preact-island-id="1" component-url="/epita-revision-site/_astro/MarkSeen.BVvE4BYt.js" component-export="default" renderer-url="/epita-revision-site/_astro/client.DtuSXITU.js" props="{&quot;id&quot;:[0,&quot;asm/registres&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;MarkSeen&quot;,&quot;value&quot;:true}" await-children><span class="markseen-placeholder"></span><!--astro:end--></astro-island><p class="row wrap"><span class="muted">S'entraîner :</span><a class="btn small" href="/epita-revision-site/matieres/asm/quiz/bases/">🧩 Bases : syntaxe, registres, adressage, flags</a></p><nav class="prevnext" aria-label="Notions voisines"><a href="/epita-revision-site/matieres/asm/syntaxe-att-intel/">← Syntaxes AT&amp;T et Intel</a><a href="/epita-revision-site/matieres/asm/adressage/">Modes d&#39;adressage et lea →</a></nav></footer></article></div><aside class="toc" aria-label="Sur cette page"><p class="toc-title">Sur cette page</p><ul><li class="d2"><a href="#les-registres-généraux-gpr">Les registres généraux (GPR)</a></li><li class="d2"><a href="#autres-registres">Autres registres</a></li><li class="d2"><a href="#la-règle-dextension-à-zéro">La règle d’extension à zéro</a></li><li class="d2"><a href="#tailles-des-types-c-abi">Tailles des types C (ABI)</a></li></ul><button type="button" class="btn small ghost" data-toggle-all>Tout déplier</button></aside></div></main><footer class="foot"><p>Synthèses personnelles à partir des cours EPITA (slides, TD, TP, enregistrements). Chaque point cite sa source ; ⚠️ = à vérifier.</p></footer><script type="module" src="/epita-revision-site/_astro/Base.astro_astro_type_script_index_0_lang.Bx4MfTGQ.js"></script></body></html><script type="module">var e=document.querySelector(`[data-sidenav]`),t=document.querySelector(`[data-sidenav-toggle]`);t?.addEventListener(`click`,()=>{let n=e?.classList.toggle(`open`)??!1;t.setAttribute(`aria-expanded`,String(n))});var n=()=>{let e=decodeURIComponent(location.hash.slice(1)),t=e?document.getElementById(e):null;if(!t)return;let n=t.closest(`details`);for(;n;)n.open=!0,n=n.parentElement?.closest(`details`)??null;t.scrollIntoView()};window.addEventListener(`hashchange`,n),n();var r=document.querySelector(`[data-toggle-all]`);r?.addEventListener(`click`,()=>{let e=[...document.querySelectorAll(`details.sec`)],t=!e.every(e=>e.open);e.forEach(e=>e.open=t),r.textContent=t?`Tout replier`:`Tout déplier`});</script>

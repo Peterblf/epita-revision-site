@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="light dark"><title>Mémoire virtuelle, pagination, MMU et TLB — SYS · Révisions EPITA</title><link rel="icon" type="image/svg+xml" href="/epita-revision-site/favicon.svg"><script>
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('epita-rev:settings:v1') || '{}');
+          var t = s.theme || 'auto';
+          var d = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = d ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/epita-revision-site/_astro/Base.B86m-PQo.css"></head><body><a class="skip" href="#contenu">Aller au contenu</a><header class="topbar"><a class="brand" href="/epita-revision-site/"><span aria-hidden="true">📚</span><span>Révisions EPITA</span></a><nav class="topnav" aria-label="Navigation principale"><a href="/epita-revision-site/matieres/" aria-current="page">Matières</a><a href="/epita-revision-site/revoir/">À revoir <span class="count" data-err-count></span></a><a href="/epita-revision-site/reglages/" aria-label="Réglages"><span class="nav-ico" aria-hidden="true">⚙️</span><span class="nav-lbl">Réglages</span></a></nav><form class="topsearch" action="/epita-revision-site/recherche/" role="search"><input type="search" name="q" placeholder="Rechercher…" aria-label="Rechercher dans le site"></form><a class="icon-btn search-link" href="/epita-revision-site/recherche/" aria-label="Rechercher">🔍</a><button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème" title="Thème : auto / clair / sombre">◐</button></header><main id="contenu"><div class="subject-layout" style="--matiere:#2563eb"><aside class="sidenav" data-sidenav><button type="button" class="sidenav-toggle" aria-expanded="false" data-sidenav-toggle>☰ SYS : sommaire</button><nav class="sidenav-body" aria-label="Sommaire SYS"><a class="sidenav-title" href="/epita-revision-site/matieres/sys/"><span class="dot"></span><span>SYS<small>Système</small></span></a><section><h3>Introduction : rôle de l&#39;OS, noyau, appels système (semaine 1)</h3><ul><li><a href="/epita-revision-site/matieres/sys/role-os-noyau/" data-notion-id="sys/role-os-noyau">Rôle de l&#39;OS, noyau et types de noyaux</a></li><li><a href="/epita-revision-site/matieres/sys/interruptions-syscalls/" data-notion-id="sys/interruptions-syscalls">Interruptions, exceptions et appels système</a></li><li><a href="/epita-revision-site/matieres/sys/api-abi-posix-fd/" data-notion-id="sys/api-abi-posix-fd">API, ABI, POSIX et descripteurs de fichiers</a></li></ul></section><section><h3>Processus : ELF, chargement, cycle de vie, IPC (semaine 2)</h3><ul><li><a href="/epita-revision-site/matieres/sys/elf-chargement/" data-notion-id="sys/elf-chargement">Exécutables ELF et chargement d&#39;un programme</a></li><li><a href="/epita-revision-site/matieres/sys/fork-execve-cycle-vie/" data-notion-id="sys/fork-execve-cycle-vie">init, fork, execve, zombies et démons</a></li><li><a href="/epita-revision-site/matieres/sys/ipc/" data-notion-id="sys/ipc">Communication inter-processus (IPC)</a></li></ul></section><section><h3>Gestion de la mémoire : pagination, page fault (semaine 3)</h3><ul><li><a href="/epita-revision-site/matieres/sys/memoire-virtuelle-pagination/" data-notion-id="sys/memoire-virtuelle-pagination" aria-current="page">Mémoire virtuelle, pagination, MMU et TLB</a></li><li><a href="/epita-revision-site/matieres/sys/traduction-adresses/" data-notion-id="sys/traduction-adresses">Traduction d&#39;adresse logique → physique (méthode et exemples)</a></li><li><a href="/epita-revision-site/matieres/sys/page-fault/" data-notion-id="sys/page-fault">Page fault, swap, pagination à la demande, CoW et OOM killer</a></li></ul></section><section><h3>Ordonnancement (semaine 4)</h3><ul><li><a href="/epita-revision-site/matieres/sys/ordonnanceur-etats/" data-notion-id="sys/ordonnanceur-etats">Ordonnanceur, PCB, changement de contexte et états d&#39;une tâche</a></li><li><a href="/epita-revision-site/matieres/sys/algorithmes-ordonnancement/" data-notion-id="sys/algorithmes-ordonnancement">Algorithmes d&#39;ordonnancement (FCFS, Round-Robin, priorités, CFS, temps réel)</a></li></ul></section><section><h3>Systèmes de fichiers (semaine 5)</h3><ul><li><a href="/epita-revision-site/matieres/sys/stockage-partitions/" data-notion-id="sys/stockage-partitions">Stockage secondaire, périphériques bloc et partitions (MBR, GPT)</a></li><li><a href="/epita-revision-site/matieres/sys/systeme-fichiers-inodes/" data-notion-id="sys/systeme-fichiers-inodes">Système de fichiers, superblock, inodes, répertoires et VFS</a></li></ul></section><section><h3>Bonus : exécution asynchrone (threads, synchronisation, epoll)</h3><ul><li><a href="/epita-revision-site/matieres/sys/threads-synchronisation/" data-notion-id="sys/threads-synchronisation">Bonus : threads, synchronisation et E/S multiplexées</a></li></ul></section><section><h3>S'entraîner</h3><ul><li><a href="/epita-revision-site/matieres/sys/quiz/introduction/">🧩 Quiz 1 — OS, noyau, interruptions et appels système</a></li><li><a href="/epita-revision-site/matieres/sys/quiz/processus/">🧩 Quiz 2 — Processus : ELF, fork/execve, zombies, IPC</a></li><li><a href="/epita-revision-site/matieres/sys/quiz/memoire/">🧩 Quiz 3 — Mémoire : pagination, TLB, page faults</a></li><li><a href="/epita-revision-site/matieres/sys/quiz/ordonnancement/">🧩 Quiz 4 — Ordonnancement</a></li><li><a href="/epita-revision-site/matieres/sys/quiz/fichiers/">🧩 Quiz 5 — Stockage et systèmes de fichiers</a></li><li><a href="/epita-revision-site/matieres/sys/quiz/asynchrone/">🧩 Quiz 6 — Bonus : threads, synchronisation, epoll ⚠️</a></li><li><a href="/epita-revision-site/matieres/sys/exercices/">✏️ Exercices corrigés (2)</a></li><li><a href="/epita-revision-site/matieres/sys/examens/blanc-1/">⏱ Examen blanc n° 1 — QCM Moodle Exam (90 min)</a></li></ul></section></nav></aside><div class="subject-main"><article class="notion" data-pagefind-body data-pagefind-filter="Matière:SYS"><header class="page-head"><p class="eyebrow"><a href="/epita-revision-site/matieres/sys/">SYS</a> · Gestion de la mémoire : pagination, page fault (semaine 3)</p><h1>Mémoire virtuelle, pagination, MMU et TLB</h1><p class="lead">La pagination découpe l&#39;espace virtuel en pages et la mémoire physique en frames de même taille ; la MMU traduit via des tables des pages multi-niveaux (CR3) et met les traductions en cache dans le TLB.</p><p class="sources"><span class="muted small">Sources :</span><cite class="src ">📄 Slides S3 (Memory Management), p. 2-17 et 28-29</cite><cite class="src src-audio">🎧 audio 2026-10-20 00:00-42:59 et 65:20-71:59</cite></p></header><div class="md"><details class="sec" open><summary><h2 id="pourquoi-gérer-la-mémoire-">Pourquoi gérer la mémoire ?</h2></summary>
+<aside class="callout callout-def">
+<p class="callout-title">📖 Les 4 raisons (slide)</p>
+<ol>
+<li><strong>Multitâche</strong> : plusieurs processus en mémoire en même temps.</li>
+<li>Gérer les <strong>adresses codées en dur</strong> dans les programmes.</li>
+<li><strong>Minimiser la fragmentation</strong>.</li>
+<li>Fournir <strong>protection et isolation</strong> entre processus.
+<cite class="src">📄 Slides S3 p. 4</cite></li>
+</ol>
+</aside>
+<aside class="callout callout-piege">
+<p class="callout-title">🪤 QCM fait en cours</p>
+<p>Gérer la mémoire <strong>ne réduit pas le temps d’accès</strong> aux données (c’est plutôt l’inverse : chaque niveau de pagination ajoute un accès). Elle sert à <strong>protéger</strong> les données des processus, à <strong>limiter le gaspillage</strong> (fragmentation) et facilite le multitâche. Sans gestion de la mémoire : pas de protection, multitâche difficile. <cite class="src src-audio">🎧 audio 2026-10-20 27:48-29:27</cite></p>
+</aside>
+<p>La CPU n’accède directement qu’à la <strong>mémoire primaire</strong> (registres, caches, RAM). Hiérarchie, du plus rapide/petit au plus lent/grand : registres → cache → RAM (volatiles) → flash/SSD → disques durs → disques optiques → bandes magnétiques (non volatiles). <cite class="src">📄 Slides S3 p. 2</cite> <cite class="src src-audio">🎧 audio 2026-10-20 00:30-05:16</cite></p>
+</details><details class="sec"><summary><h2 id="pile-et-tas">Pile et tas</h2></summary>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Pile (stack)</th>
+<th>Tas (heap)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Allocation</td>
+<td><strong>automatique</strong> (allocation et libération)</td>
+<td><strong>manuelle</strong> (<code>malloc</code>/<code>free</code>)</td>
+</tr>
+<tr>
+<td>Portée</td>
+<td>locale à la fonction</td>
+<td>persiste entre les fonctions</td>
+</tr>
+<tr>
+<td>Limite</td>
+<td>taille limitée : <strong>stack overflow</strong> possible</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><cite class="src">📄 Slides S3 p. 5</cite></p>
+<p>Vu de l’OS : à la création du processus, il réserve de la place pour la pile, qui grandit à chaque appel de fonction (dans sa limite). <code>malloc(3)</code> gère la mémoire <strong>à grain fin</strong> et demande des pages au noyau (<code>mmap</code>) quand il en manque ; le noyau les alloue et les rend accessibles. Le rôle de <code>malloc</code> est de <strong>réduire le nombre d’appels à <code>mmap</code></strong>, qui ne rend que des pages entières. <cite class="src">📄 Slides S3 p. 6</cite> <cite class="src src-audio">🎧 audio 2026-10-06 (2) 01:35-02:03</cite></p>
+</details><details class="sec"><summary><h2 id="segmentation-lancienne-méthode">Segmentation (l’ancienne méthode)</h2></summary>
+<p>Introduite avec le <strong>mode protégé</strong> de l’i386 (1985) : des <strong>segments</strong> = zones de mémoire <strong>contiguës</strong>, avec une traduction d’adresse et une protection basiques, et des niveaux de privilège. Chaque processus a une <strong>base</strong> et une <strong>limite</strong> ; un accès hors de [base, base + limite] déclenche une erreur, d’où le nom <em>segmentation fault</em>. <cite class="src">📄 Slides S3 p. 7</cite> <cite class="src src-audio">🎧 audio 2026-10-20 14:28-15:27</cite></p>
+<aside class="callout callout-piege">
+<p class="callout-title">🪤 Le problème : fragmentation externe</p>
+<p>Les processus meurent dans le désordre : l’espace libre se morcelle en trous ; il peut y avoir assez de place <strong>au total</strong> mais <strong>aucun trou assez grand</strong> pour un nouveau processus. <cite class="src">📄 Slides S3 p. 7-8</cite> <cite class="src src-audio">🎧 audio 2026-10-20 16:27-16:55</cite></p>
+</aside>
+</details><details class="sec"><summary><h2 id="pagination-mémoire-virtuelle">Pagination (mémoire virtuelle)</h2></summary>
+<aside class="callout callout-def">
+<p class="callout-title">📖 Pagination</p>
+<ul>
+<li>L’<strong>espace d’adressage</strong> (virtuel) est découpé en <strong>pages</strong> de taille fixe.</li>
+<li>La <strong>mémoire physique</strong> est découpée en <strong>frames</strong> (cadres) de même taille.</li>
+<li>Le processus ne connaît <strong>que la mémoire virtuelle</strong>.
+<cite class="src">📄 Slides S3 p. 9</cite></li>
+</ul>
+</aside>
+<p>Des pages contiguës pour le processus peuvent correspondre à des frames <strong>dispersées</strong> en mémoire physique. Taille de page usuelle : <strong>4 Kio</strong> (il existe aussi de grandes pages, ex. 4 Mio sur x86 32 bits). <cite class="src src-audio">🎧 audio 2026-10-20 17:28-18:24 et 25:34</cite></p>
+<aside class="callout callout-def">
+<p class="callout-title">📖 MMU (Memory Management Unit)</p>
+<p>Unité qui fait <strong>toutes les traductions d’adresses</strong> (segmentation ou pagination), le <strong>cache</strong> des traductions (TLB) et les <strong>contrôles de protection</strong> (une page peut être non lisible, non exécutable…). <cite class="src">📄 Slides S3 p. 10</cite> <cite class="src src-audio">🎧 audio 2026-10-20 18:55-19:22</cite></p>
+</aside>
+<aside class="callout callout-def">
+<p class="callout-title">📖 Table des pages</p>
+<p>Structure de données qui stocke la correspondance <strong>page → frame</strong>. Elle dépend de l’architecture du CPU ; c’est le <strong>noyau</strong> qui la crée et la maintient. Pages et frames sont <strong>alignées</strong> sur la taille de page, donc les bits de poids faible de l’adresse d’une frame sont nuls et ne sont pas stockés (place libre pour des drapeaux). <cite class="src">📄 Slides S3 p. 12</cite> <cite class="src src-audio">🎧 audio 2026-10-20 20:54-21:51</cite></p>
+</aside>
+<p><code>mmap(2)</code> demande un nouveau <em>mapping</em> au noyau : <code>void *mmap(void *addr, size_t length, int prot, int flags, int fd, off_t offset);</code> (<code>addr</code> à <code>NULL</code> : le noyau choisit ; <code>prot</code> : R/W/X/aucun ; <code>flags</code> : partagé ? fichier ? anonyme ? ; renvoie l’adresse ou <code>MAP_FAILED</code>). <cite class="src">📄 Slides S3 p. 11</cite></p>
+</details><details class="sec"><summary><h2 id="cr3--où-est-la-table-des-pages-">CR3 : où est la table des pages ?</h2></summary>
+<aside class="callout callout-def">
+<p class="callout-title">📖 Registre CR3</p>
+<p>Contient <strong>l’adresse</strong> (physique) de la table des pages (du premier niveau) du <strong>processus en cours</strong>. Chaque processus a <strong>sa propre</strong> table des pages, stockée <strong>en mémoire</strong>. À chaque changement de processus, le noyau charge dans CR3 l’adresse de la table du nouveau processus. <cite class="src src-audio">🎧 audio 2026-10-20 32:32-33:53</cite> <cite class="src">📄 Slides S4 p. 3</cite></p>
+</aside>
+<aside class="callout callout-piege">
+<p class="callout-title">🪤 QCM fait en cours sur la table des pages et CR3</p>
+<ul>
+<li>« La table des pages est stockée dans un registre » → <strong>faux</strong> (un registre fait 64 bits) : elle est <strong>en mémoire</strong>, CR3 contient son <strong>adresse</strong>.</li>
+<li>« Elle est commune à tous les processus » → <strong>faux</strong> : une par processus.</li>
+<li>« Modifier CR3 invalide le TLB » → <strong>vrai</strong>.</li>
+<li>« CR3 peut être modifié par un processus en userland » → <strong>faux</strong> (seul le noyau le modifie).
+<cite class="src src-audio">🎧 audio 2026-10-20 31:18-34:34 et 69:27-71:59</cite></li>
+</ul>
+</aside>
+</details><details class="sec"><summary><h2 id="pagination-multi-niveaux">Pagination multi-niveaux</h2></summary>
+<p>Avec un seul niveau, la table des pages devient énorme et doit être <strong>contiguë</strong>. Avec plusieurs niveaux (<em>page directory</em> → <em>page table</em> → frame), on la découpe en petites tables réparties en mémoire, et on peut avoir des <strong>pages de tailles différentes</strong> (ex. sur x86 32 bits, s’arrêter au <em>page directory</em> donne un offset de 22 bits : page de 4 Mio au lieu de 4 Kio). <cite class="src src-audio">🎧 audio 2026-10-20 24:10-25:34</cite></p>
+<table>
+<thead>
+<tr>
+<th>Schéma</th>
+<th>Niveaux</th>
+<th>Accès mémoire pour lire une donnée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>exemple du cours</td>
+<td>1</td>
+<td>2 (table + donnée)</td>
+</tr>
+<tr>
+<td>x86 (32 bits)</td>
+<td>2</td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td>x86-64</td>
+<td>4</td>
+<td><strong>5</strong></td>
+</tr>
+</tbody>
+</table>
+<p><cite class="src">📄 Slides S3 p. 13-15 et 17</cite></p>
+<aside class="callout callout-exam">
+<p class="callout-title">🎯 Pourquoi la pagination multi-niveaux ? (QCM fait en cours)</p>
+<ul>
+<li><strong>Réduire l’espace mémoire contigu</strong> nécessaire à la table des pages → <strong>oui</strong> (raison principale).</li>
+<li>Avoir des <strong>pages de tailles différentes</strong> → <strong>oui</strong>.</li>
+<li>Accélérer les accès mémoire → <strong>non</strong> (un accès de plus par niveau).</li>
+<li>Accélérer les changements de contexte → <strong>non</strong> (CR3 contient toujours une seule adresse).
+<cite class="src src-audio">🎧 audio 2026-10-20 34:34-36:31</cite></li>
+</ul>
+</aside>
+<p>Le calcul de traduction d’adresse (souvent au moins une question à l’examen Moodle) est détaillé dans la fiche « Traduction d’adresses ». <cite class="src src-audio">🎧 audio 2026-10-20 66:22</cite></p>
+</details><details class="sec"><summary><h2 id="tlb">TLB</h2></summary>
+<aside class="callout callout-def">
+<p class="callout-title">📖 TLB (Translation Lookaside Buffer)</p>
+<p><strong>Cache</strong> des dernières traductions page → frame. Si la traduction est dans le TLB, on évite de parcourir les niveaux : un accès au cache + un accès mémoire au lieu de 5 en x86-64. Ce n’est <strong>pas un registre</strong>. <cite class="src">📄 Slides S3 p. 17</cite> <cite class="src src-audio">🎧 audio 2026-10-20 41:06-41:31 et 68:21</cite></p>
+</aside>
+<aside class="callout callout-piege">
+<p class="callout-title">🪤 Changement de processus</p>
+<p>La table des pages change, donc les traductions en cache n’ont plus de sens : le TLB est <strong>invalidé</strong> quand CR3 change. Sinon, un processus pourrait lire la mémoire d’un autre. <cite class="src src-audio">🎧 audio 2026-10-20 42:00 et 69:27-70:59</cite></p>
+</aside>
+</details><details class="sec"><summary><h2 id="suivi-des-zones-par-le-noyau">Suivi des zones par le noyau</h2></summary>
+<p>Linux suit les zones mémoire d’un processus avec une liste de <code>struct vm_area_struct</code> (permissions, fichier associé, validité…). On les voit dans <code>/proc/&#x3C;pid>/maps</code> (colonnes : adresses, permissions, offset, périphérique, inode, chemin ; ex. <code>[heap]</code>, <code>/lib/ld-2.25.so</code>). <code>htop</code> lit ces informations dans <code>/proc</code>. <cite class="src">📄 Slides S3 p. 16</cite> <cite class="src src-audio">🎧 audio 2026-10-20 38:10-38:36</cite></p>
+</details><details class="sec"><summary><h2 id="pae">PAE</h2></summary>
+<aside class="callout callout-def">
+<p class="callout-title">📖 PAE</p>
+<p>Sur une machine 32 bits, l’espace adressable est limité à <strong>4 Gio</strong>. Le PAE étend les <strong>adresses physiques</strong> : chaque processus garde un espace virtuel de 32 bits (4 Gio max), mais l’ensemble des processus peut utiliser plus (16 ou 32 Gio), utile surtout pour les serveurs. <cite class="src">📄 Slides S3 p. 28-29</cite> <cite class="src src-audio">🎧 audio 2026-10-20 65:20-65:47</cite></p>
+</aside>
+<aside class="callout callout-exam">
+<p class="callout-title">🎯 Conseil examen</p>
+<p>Le prof : pas de calcul d’adresse avec PAE à l’examen, mais des questions théoriques sont possibles. Les slides écrivent « <strong>Page</strong> Address Extension » ; le nom usuel (Intel) est « <strong>Physical</strong> Address Extension ». <cite class="src src-audio">🎧 audio 2026-10-20 65:47</cite> <cite class="src">📄 Slides S3 p. 28</cite></p>
+</aside></details></div><footer class="notion-foot" data-pagefind-ignore><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="Z7QbUn" data-preact-island-id="1" component-url="/epita-revision-site/_astro/MarkSeen.BVvE4BYt.js" component-export="default" renderer-url="/epita-revision-site/_astro/client.DtuSXITU.js" props="{&quot;id&quot;:[0,&quot;sys/memoire-virtuelle-pagination&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;MarkSeen&quot;,&quot;value&quot;:true}" await-children><span class="markseen-placeholder"></span><!--astro:end--></astro-island><p class="row wrap"><span class="muted">S'entraîner :</span><a class="btn small" href="/epita-revision-site/matieres/sys/quiz/memoire/">🧩 Quiz 3 — Mémoire : pagination, TLB, page faults</a></p><nav class="prevnext" aria-label="Notions voisines"><a href="/epita-revision-site/matieres/sys/ipc/">← Communication inter-processus (IPC)</a><a href="/epita-revision-site/matieres/sys/traduction-adresses/">Traduction d&#39;adresse logique → physique (méthode et exemples) →</a></nav></footer></article></div><aside class="toc" aria-label="Sur cette page"><p class="toc-title">Sur cette page</p><ul><li class="d2"><a href="#pourquoi-gérer-la-mémoire-">Pourquoi gérer la mémoire ?</a></li><li class="d2"><a href="#pile-et-tas">Pile et tas</a></li><li class="d2"><a href="#segmentation-lancienne-méthode">Segmentation (l’ancienne méthode)</a></li><li class="d2"><a href="#pagination-mémoire-virtuelle">Pagination (mémoire virtuelle)</a></li><li class="d2"><a href="#cr3--où-est-la-table-des-pages-">CR3 : où est la table des pages ?</a></li><li class="d2"><a href="#pagination-multi-niveaux">Pagination multi-niveaux</a></li><li class="d2"><a href="#tlb">TLB</a></li><li class="d2"><a href="#suivi-des-zones-par-le-noyau">Suivi des zones par le noyau</a></li><li class="d2"><a href="#pae">PAE</a></li></ul><button type="button" class="btn small ghost" data-toggle-all>Tout déplier</button></aside></div></main><footer class="foot"><p>Synthèses personnelles à partir des cours EPITA (slides, TD, TP, enregistrements). Chaque point cite sa source ; ⚠️ = à vérifier.</p></footer><script type="module" src="/epita-revision-site/_astro/Base.astro_astro_type_script_index_0_lang.Bx4MfTGQ.js"></script></body></html><script type="module">var e=document.querySelector(`[data-sidenav]`),t=document.querySelector(`[data-sidenav-toggle]`);t?.addEventListener(`click`,()=>{let n=e?.classList.toggle(`open`)??!1;t.setAttribute(`aria-expanded`,String(n))});var n=()=>{let e=decodeURIComponent(location.hash.slice(1)),t=e?document.getElementById(e):null;if(!t)return;let n=t.closest(`details`);for(;n;)n.open=!0,n=n.parentElement?.closest(`details`)??null;t.scrollIntoView()};window.addEventListener(`hashchange`,n),n();var r=document.querySelector(`[data-toggle-all]`);r?.addEventListener(`click`,()=>{let e=[...document.querySelectorAll(`details.sec`)],t=!e.every(e=>e.open);e.forEach(e=>e.open=t),r.textContent=t?`Tout replier`:`Tout déplier`});</script>

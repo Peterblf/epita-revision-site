@@ -1,0 +1,1 @@
+var e=`/epita-revision-site`.replace(/\/$/,``);function t(t=``){return`${e}/${t.replace(/^\//,``)}`}export{t};

@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="light dark"><title>Appels système Linux (syscall) — ASM · Révisions EPITA</title><link rel="icon" type="image/svg+xml" href="/epita-revision-site/favicon.svg"><script>
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('epita-rev:settings:v1') || '{}');
+          var t = s.theme || 'auto';
+          var d = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = d ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/epita-revision-site/_astro/Base.B86m-PQo.css"></head><body><a class="skip" href="#contenu">Aller au contenu</a><header class="topbar"><a class="brand" href="/epita-revision-site/"><span aria-hidden="true">📚</span><span>Révisions EPITA</span></a><nav class="topnav" aria-label="Navigation principale"><a href="/epita-revision-site/matieres/" aria-current="page">Matières</a><a href="/epita-revision-site/revoir/">À revoir <span class="count" data-err-count></span></a><a href="/epita-revision-site/reglages/" aria-label="Réglages"><span class="nav-ico" aria-hidden="true">⚙️</span><span class="nav-lbl">Réglages</span></a></nav><form class="topsearch" action="/epita-revision-site/recherche/" role="search"><input type="search" name="q" placeholder="Rechercher…" aria-label="Rechercher dans le site"></form><a class="icon-btn search-link" href="/epita-revision-site/recherche/" aria-label="Rechercher">🔍</a><button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème" title="Thème : auto / clair / sombre">◐</button></header><main id="contenu"><div class="subject-layout" style="--matiere:#dc2626"><aside class="sidenav" data-sidenav><button type="button" class="sidenav-toggle" aria-expanded="false" data-sidenav-toggle>☰ ASM : sommaire</button><nav class="sidenav-body" aria-label="Sommaire ASM"><a class="sidenav-title" href="/epita-revision-site/matieres/asm/"><span class="dot"></span><span>ASM<small>Assembleur</small></span></a><section><h3>Bases : outils, syntaxe, registres, instructions</h3><ul><li><a href="/epita-revision-site/matieres/asm/documentation-outils/" data-notion-id="asm/documentation-outils">Documentation et outils</a></li><li><a href="/epita-revision-site/matieres/asm/syntaxe-att-intel/" data-notion-id="asm/syntaxe-att-intel">Syntaxes AT&amp;T et Intel</a></li><li><a href="/epita-revision-site/matieres/asm/registres/" data-notion-id="asm/registres">Registres x86-64 et tailles</a></li><li><a href="/epita-revision-site/matieres/asm/adressage/" data-notion-id="asm/adressage">Modes d&#39;adressage et lea</a></li><li><a href="/epita-revision-site/matieres/asm/instructions-flags/" data-notion-id="asm/instructions-flags">Instructions courantes et flags</a></li><li><a href="/epita-revision-site/matieres/asm/directives-gas/" data-notion-id="asm/directives-gas">Structure d&#39;un programme et directives GNU as</a></li></ul></section><section><h3>ABI System V : appels de fonction et syscalls</h3><ul><li><a href="/epita-revision-site/matieres/asm/convention-appel/" data-notion-id="asm/convention-appel">Convention d&#39;appel System V (arguments et retour)</a></li><li><a href="/epita-revision-site/matieres/asm/registres-preserves/" data-notion-id="asm/registres-preserves">Registres préservés (callee-saved / caller-saved)</a></li><li><a href="/epita-revision-site/matieres/asm/syscalls/" data-notion-id="asm/syscalls" aria-current="page">Appels système Linux (syscall)</a></li><li><a href="/epita-revision-site/matieres/asm/initialisation-processus/" data-notion-id="asm/initialisation-processus">Démarrage d&#39;un processus (_start, argc, argv, envp)</a></li></ul></section><section><h3>La pile : call/ret, stack frame, arguments</h3><ul><li><a href="/epita-revision-site/matieres/asm/pile-call-ret/" data-notion-id="asm/pile-call-ret">La pile, push/pop et call/ret</a></li><li><a href="/epita-revision-site/matieres/asm/stack-frame/" data-notion-id="asm/stack-frame">Stack frame, prologue et épilogue</a></li><li><a href="/epita-revision-site/matieres/asm/arguments-pile/" data-notion-id="asm/arguments-pile">Arguments sur la pile et structures</a></li></ul></section><section><h3>S'entraîner</h3><ul><li><a href="/epita-revision-site/matieres/asm/quiz/bases/">🧩 Bases : syntaxe, registres, adressage, flags</a></li><li><a href="/epita-revision-site/matieres/asm/quiz/abi/">🧩 ABI System V et syscalls</a></li><li><a href="/epita-revision-site/matieres/asm/quiz/pile/">🧩 La pile : call/ret, stack frame, arguments</a></li><li><a href="/epita-revision-site/matieres/asm/examens/qcm-blanc-1/">⏱ QCM blanc n° 1</a></li></ul></section></nav></aside><div class="subject-main"><article class="notion" data-pagefind-body data-pagefind-filter="Matière:ASM"><header class="page-head"><p class="eyebrow"><a href="/epita-revision-site/matieres/asm/">ASM</a> · ABI System V : appels de fonction et syscalls</p><h1>Appels système Linux (syscall)</h1><p class="lead">L&#39;instruction syscall, le numéro dans %rax, les arguments dans %rdi %rsi %rdx %r10 %r8 %r9, %rcx et %r11 détruits, retour négatif (-errno) en cas d&#39;erreur, et la table des numéros.</p><p class="sources"><span class="muted small">Sources :</span><cite class="src ">📄 CM 2 ABI, slide 14</cite><cite class="src src-audio">🎧 audio 2026-11-17 28:32-32:35</cite><cite class="src ">📄 ABI System V AMD64, annexe A.2.1</cite><cite class="src ">📄 Table des syscalls Linux x86-64 (Moodle)</cite></p></header><div class="md"><details class="sec" open><summary><h2 id="fonction-de-la-libc-ou-vrai-syscall">Fonction de la libc ou vrai syscall</h2></summary>
+<p>En C, <code>write</code>, <code>read</code>, <code>open</code> sont des fonctions <em>wrapper</em> de la libc, qui exécutent l’appel système. En assembleur, on l’appelle directement. <cite class="src src-audio">🎧 audio 2026-11-17 28:32</cite></p>
+<aside class="callout callout-formule">
+<p class="callout-title">∑ Convention d’appel système (Linux x86-64)</p>
+<ol>
+<li>Instruction <strong><code>syscall</code></strong> (pas <code>call</code>). Ancienne méthode : <code>int $0x80</code>.</li>
+<li><strong>Numéro</strong> de l’appel dans <strong><code>%rax</code></strong>.</li>
+<li>Arguments dans <strong><code>%rdi</code>, <code>%rsi</code>, <code>%rdx</code>, <code>%r10</code>, <code>%r8</code>, <code>%r9</code></strong> (registres généraux uniquement).</li>
+<li><strong>6 arguments au maximum</strong>, jamais sur la pile.</li>
+<li>Le noyau <strong>détruit <code>%rcx</code> et <code>%r11</code></strong> (tous les autres registres sont préservés, sauf <code>%rax</code>).</li>
+<li>Retour dans <strong><code>%rax</code></strong> ; une valeur <strong>négative</strong> signale une erreur.</li>
+</ol>
+<p><cite class="src">📄 CM 2, slide 14</cite> <cite class="src">📄 ABI System V AMD64, A.2.1</cite></p>
+</aside>
+<aside class="callout callout-piege">
+<p class="callout-title">🪤 Piège fréquent</p>
+<p><code>%r10</code> au lieu de <code>%rcx</code>
+Les 3 premiers registres sont les mêmes que pour une fonction (<code>%rdi, %rsi, %rdx</code>), mais le 4e est <strong><code>%r10</code></strong> et non <code>%rcx</code>. Raison : <code>syscall</code> range l’adresse de retour dans <code>%rcx</code> (et RFLAGS dans <code>%r11</code>), d’où leur destruction. <cite class="src src-audio">🎧 audio 2026-11-17 30:26</cite> <cite class="src src-audio">🎧 audio 2026-11-17 31:33</cite> <cite class="src">📄 Intel SDM Vol. 2, SYSCALL</cite></p>
+</aside>
+<aside class="callout callout-def">
+<p class="callout-title">📖 Code d’erreur</p>
+<p>Une valeur de retour entre −4095 et −1 vaut <strong>−errno</strong>. Par exemple <code>open</code> sur un fichier absent renvoie −2 (−ENOENT). <cite class="src">📄 ABI System V AMD64, A.2.1</cite></p>
+</aside>
+<aside class="callout callout-verif">
+<p class="callout-title">⚠️ À vérifier</p>
+<p>L’exemple ENOENT = 2 vient de la liste standard des errno Linux, pas des documents du cours.</p>
+</aside>
+</details><details class="sec"><summary><h2 id="numéros-les-plus-utiles">Numéros les plus utiles</h2></summary>
+<p>Les numéros sont dans la <strong>table des syscalls fournie</strong> (fichier <code>syscall_64.tbl</code>, colonnes : numéro, ABI <code>common</code>/<code>64</code>/<code>x32</code>, nom, point d’entrée). <cite class="src src-audio">🎧 audio 2026-11-17 29:58</cite> <cite class="src">📄 Table des syscalls Linux x86-64 (Moodle)</cite></p>
+<table>
+<thead>
+<tr>
+<th>Nom</th>
+<th>N°</th>
+<th>Nom</th>
+<th>N°</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>read</code></td>
+<td>0</td>
+<td><code>getpid</code></td>
+<td>39</td>
+</tr>
+<tr>
+<td><code>write</code></td>
+<td>1</td>
+<td><code>fork</code></td>
+<td>57</td>
+</tr>
+<tr>
+<td><code>open</code></td>
+<td>2</td>
+<td><code>execve</code></td>
+<td>59</td>
+</tr>
+<tr>
+<td><code>close</code></td>
+<td>3</td>
+<td><code>exit</code></td>
+<td>60</td>
+</tr>
+<tr>
+<td><code>lseek</code></td>
+<td>8</td>
+<td><code>kill</code></td>
+<td>62</td>
+</tr>
+<tr>
+<td><code>mmap</code></td>
+<td>9</td>
+<td><code>mkdir</code></td>
+<td>83</td>
+</tr>
+<tr>
+<td><code>munmap</code></td>
+<td>11</td>
+<td><code>unlink</code></td>
+<td>87</td>
+</tr>
+<tr>
+<td><code>brk</code></td>
+<td>12</td>
+<td><code>exit_group</code></td>
+<td>231</td>
+</tr>
+<tr>
+<td><code>dup2</code></td>
+<td>33</td>
+<td><code>openat</code></td>
+<td>257</td>
+</tr>
+</tbody>
+</table>
+<p><cite class="src">📄 Table des syscalls Linux x86-64 (Moodle)</cite></p>
+<aside class="callout callout-verif">
+<p class="callout-title">⚠️ À vérifier</p>
+<p>Numéros relevés dans <code>syscall_64.tbl</code> du noyau Linux (dépôt public, branche master), pas directement dans le fichier Moodle (session Moodle expirée). Les numéros 64 bits sont stables.</p>
+</aside>
+<p>Les arguments (et leur ordre) sont ceux de la fonction C du même nom : <code>write(fd, buf, count)</code>, <code>read(fd, buf, count)</code>, <code>open(path, flags, mode)</code>, <code>exit(status)</code> (voir les pages de manuel). <cite class="src">📄 CM 2, slide 14</cite></p>
+</details><details class="sec"><summary><h2 id="exemple--écrire-puis-quitter">Exemple : écrire puis quitter</h2></summary>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="asm"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    movq</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> $1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, %</span><span style="color:#005CC5;--shiki-dark:#79B8FF">rax</span><span style="color:#6A737D;--shiki-dark:#6A737D">            # write</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    movq</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> $1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, %</span><span style="color:#005CC5;--shiki-dark:#79B8FF">rdi</span><span style="color:#6A737D;--shiki-dark:#6A737D">            # fd 1 = stdout</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    leaq msg(%</span><span style="color:#005CC5;--shiki-dark:#79B8FF">rip</span><span style="color:#24292E;--shiki-dark:#E1E4E8">), %</span><span style="color:#005CC5;--shiki-dark:#79B8FF">rsi</span><span style="color:#6A737D;--shiki-dark:#6A737D">     # buf</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    movq</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> $6</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, %</span><span style="color:#005CC5;--shiki-dark:#79B8FF">rdx</span><span style="color:#6A737D;--shiki-dark:#6A737D">            # count</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    syscall</span><span style="color:#6A737D;--shiki-dark:#6A737D">                  # rax = nb d'octets écrits, ou -errno</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    movq</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> $60</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, %</span><span style="color:#005CC5;--shiki-dark:#79B8FF">rax</span><span style="color:#6A737D;--shiki-dark:#6A737D">           # exit</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    movq</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> $0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, %</span><span style="color:#005CC5;--shiki-dark:#79B8FF">rdi</span><span style="color:#6A737D;--shiki-dark:#6A737D">            # status</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    syscall</span></span></code></pre>
+<p><cite class="src">📄 CM 2, slide 14</cite> <cite class="src">📄 Table des syscalls Linux x86-64 (Moodle)</cite></p>
+<aside class="callout callout-exemple">
+<p class="callout-title">✏️ Appel à 4 arguments</p>
+<p><code>mmap(addr, length, prot, flags, fd, offset)</code> : <code>%rdi</code> = addr, <code>%rsi</code> = length, <code>%rdx</code> = prot, <strong><code>%r10</code></strong> = flags, <code>%r8</code> = fd, <code>%r9</code> = offset, <code>%rax</code> = 9. <cite class="src">📄 ABI System V AMD64, A.2.1</cite> <cite class="src">📄 Table des syscalls Linux x86-64 (Moodle)</cite></p>
+</aside>
+<aside class="callout callout-tip">
+<p class="callout-title">💡 Astuce</p>
+<p>Le prof : peu de syscalls ont besoin de plus de 3 arguments, et pour 1 à 3 arguments l’ordre est le même que pour les fonctions. Au-delà, revérifier dans l’ABI. <cite class="src src-audio">🎧 audio 2026-11-17 30:56</cite></p>
+</aside>
+</details><details class="sec"><summary><h2 id="fonction-vs-syscall">Fonction vs syscall</h2></summary>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Fonction (ABI)</th>
+<th>Syscall (noyau)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instruction</td>
+<td><code>call f</code></td>
+<td><code>syscall</code></td>
+</tr>
+<tr>
+<td>Choix de la cible</td>
+<td>étiquette / adresse</td>
+<td>numéro dans <code>%rax</code></td>
+</tr>
+<tr>
+<td>Arguments</td>
+<td><code>%rdi %rsi %rdx %rcx %r8 %r9</code>, puis pile</td>
+<td><code>%rdi %rsi %rdx %r10 %r8 %r9</code>, jamais la pile</td>
+</tr>
+<tr>
+<td>Flottants</td>
+<td><code>%xmm0-7</code></td>
+<td>aucun (INTEGER/MEMORY seulement)</td>
+</tr>
+<tr>
+<td>Registres détruits</td>
+<td>tous les caller-saved</td>
+<td>seulement <code>%rcx</code>, <code>%r11</code> (et <code>%rax</code>)</td>
+</tr>
+<tr>
+<td>Retour</td>
+<td><code>%rax</code> (<code>%rdx</code>)</td>
+<td><code>%rax</code>, négatif = −errno</td>
+</tr>
+<tr>
+<td>Adresse de retour</td>
+<td>sur la pile</td>
+<td>dans <code>%rcx</code></td>
+</tr>
+</tbody>
+</table>
+<p><cite class="src">📄 CM 2, slides 7-14</cite> <cite class="src">📄 ABI System V AMD64, A.2.1</cite></p>
+<aside class="callout callout-exam">
+<p class="callout-title">🎯 Conseil examen</p>
+<p>Questions probables : « quel registre contient le numéro du syscall ? » (<code>%rax</code>) ; « quel registre remplace <code>%rcx</code> ? » (<code>%r10</code>) ; « quels registres sont détruits ? » (<code>%rcx</code>, <code>%r11</code>) ; « numéro de <code>exit</code> ? » → chercher dans la table : 60. <cite class="src">📄 CM 2, slide 14</cite></p>
+</aside></details></div><footer class="notion-foot" data-pagefind-ignore><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="Zg1pmx" data-preact-island-id="1" component-url="/epita-revision-site/_astro/MarkSeen.BVvE4BYt.js" component-export="default" renderer-url="/epita-revision-site/_astro/client.DtuSXITU.js" props="{&quot;id&quot;:[0,&quot;asm/syscalls&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;MarkSeen&quot;,&quot;value&quot;:true}" await-children><span class="markseen-placeholder"></span><!--astro:end--></astro-island><p class="row wrap"><span class="muted">S'entraîner :</span><a class="btn small" href="/epita-revision-site/matieres/asm/quiz/abi/">🧩 ABI System V et syscalls</a></p><nav class="prevnext" aria-label="Notions voisines"><a href="/epita-revision-site/matieres/asm/registres-preserves/">← Registres préservés (callee-saved / caller-saved)</a><a href="/epita-revision-site/matieres/asm/initialisation-processus/">Démarrage d&#39;un processus (_start, argc, argv, envp) →</a></nav></footer></article></div><aside class="toc" aria-label="Sur cette page"><p class="toc-title">Sur cette page</p><ul><li class="d2"><a href="#fonction-de-la-libc-ou-vrai-syscall">Fonction de la libc ou vrai syscall</a></li><li class="d2"><a href="#numéros-les-plus-utiles">Numéros les plus utiles</a></li><li class="d2"><a href="#exemple--écrire-puis-quitter">Exemple : écrire puis quitter</a></li><li class="d2"><a href="#fonction-vs-syscall">Fonction vs syscall</a></li></ul><button type="button" class="btn small ghost" data-toggle-all>Tout déplier</button></aside></div></main><footer class="foot"><p>Synthèses personnelles à partir des cours EPITA (slides, TD, TP, enregistrements). Chaque point cite sa source ; ⚠️ = à vérifier.</p></footer><script type="module" src="/epita-revision-site/_astro/Base.astro_astro_type_script_index_0_lang.Bx4MfTGQ.js"></script></body></html><script type="module">var e=document.querySelector(`[data-sidenav]`),t=document.querySelector(`[data-sidenav-toggle]`);t?.addEventListener(`click`,()=>{let n=e?.classList.toggle(`open`)??!1;t.setAttribute(`aria-expanded`,String(n))});var n=()=>{let e=decodeURIComponent(location.hash.slice(1)),t=e?document.getElementById(e):null;if(!t)return;let n=t.closest(`details`);for(;n;)n.open=!0,n=n.parentElement?.closest(`details`)??null;t.scrollIntoView()};window.addEventListener(`hashchange`,n),n();var r=document.querySelector(`[data-toggle-all]`);r?.addEventListener(`click`,()=>{let e=[...document.querySelectorAll(`details.sec`)],t=!e.every(e=>e.open);e.forEach(e=>e.open=t),r.textContent=t?`Tout replier`:`Tout déplier`});</script>

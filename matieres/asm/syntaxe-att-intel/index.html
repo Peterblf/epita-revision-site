@@ -1,0 +1,169 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="light dark"><title>Syntaxes AT&amp;T et Intel — ASM · Révisions EPITA</title><link rel="icon" type="image/svg+xml" href="/epita-revision-site/favicon.svg"><script>
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('epita-rev:settings:v1') || '{}');
+          var t = s.theme || 'auto';
+          var d = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = d ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/epita-revision-site/_astro/Base.B86m-PQo.css"></head><body><a class="skip" href="#contenu">Aller au contenu</a><header class="topbar"><a class="brand" href="/epita-revision-site/"><span aria-hidden="true">📚</span><span>Révisions EPITA</span></a><nav class="topnav" aria-label="Navigation principale"><a href="/epita-revision-site/matieres/" aria-current="page">Matières</a><a href="/epita-revision-site/revoir/">À revoir <span class="count" data-err-count></span></a><a href="/epita-revision-site/reglages/" aria-label="Réglages"><span class="nav-ico" aria-hidden="true">⚙️</span><span class="nav-lbl">Réglages</span></a></nav><form class="topsearch" action="/epita-revision-site/recherche/" role="search"><input type="search" name="q" placeholder="Rechercher…" aria-label="Rechercher dans le site"></form><a class="icon-btn search-link" href="/epita-revision-site/recherche/" aria-label="Rechercher">🔍</a><button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème" title="Thème : auto / clair / sombre">◐</button></header><main id="contenu"><div class="subject-layout" style="--matiere:#dc2626"><aside class="sidenav" data-sidenav><button type="button" class="sidenav-toggle" aria-expanded="false" data-sidenav-toggle>☰ ASM : sommaire</button><nav class="sidenav-body" aria-label="Sommaire ASM"><a class="sidenav-title" href="/epita-revision-site/matieres/asm/"><span class="dot"></span><span>ASM<small>Assembleur</small></span></a><section><h3>Bases : outils, syntaxe, registres, instructions</h3><ul><li><a href="/epita-revision-site/matieres/asm/documentation-outils/" data-notion-id="asm/documentation-outils">Documentation et outils</a></li><li><a href="/epita-revision-site/matieres/asm/syntaxe-att-intel/" data-notion-id="asm/syntaxe-att-intel" aria-current="page">Syntaxes AT&amp;T et Intel</a></li><li><a href="/epita-revision-site/matieres/asm/registres/" data-notion-id="asm/registres">Registres x86-64 et tailles</a></li><li><a href="/epita-revision-site/matieres/asm/adressage/" data-notion-id="asm/adressage">Modes d&#39;adressage et lea</a></li><li><a href="/epita-revision-site/matieres/asm/instructions-flags/" data-notion-id="asm/instructions-flags">Instructions courantes et flags</a></li><li><a href="/epita-revision-site/matieres/asm/directives-gas/" data-notion-id="asm/directives-gas">Structure d&#39;un programme et directives GNU as</a></li></ul></section><section><h3>ABI System V : appels de fonction et syscalls</h3><ul><li><a href="/epita-revision-site/matieres/asm/convention-appel/" data-notion-id="asm/convention-appel">Convention d&#39;appel System V (arguments et retour)</a></li><li><a href="/epita-revision-site/matieres/asm/registres-preserves/" data-notion-id="asm/registres-preserves">Registres préservés (callee-saved / caller-saved)</a></li><li><a href="/epita-revision-site/matieres/asm/syscalls/" data-notion-id="asm/syscalls">Appels système Linux (syscall)</a></li><li><a href="/epita-revision-site/matieres/asm/initialisation-processus/" data-notion-id="asm/initialisation-processus">Démarrage d&#39;un processus (_start, argc, argv, envp)</a></li></ul></section><section><h3>La pile : call/ret, stack frame, arguments</h3><ul><li><a href="/epita-revision-site/matieres/asm/pile-call-ret/" data-notion-id="asm/pile-call-ret">La pile, push/pop et call/ret</a></li><li><a href="/epita-revision-site/matieres/asm/stack-frame/" data-notion-id="asm/stack-frame">Stack frame, prologue et épilogue</a></li><li><a href="/epita-revision-site/matieres/asm/arguments-pile/" data-notion-id="asm/arguments-pile">Arguments sur la pile et structures</a></li></ul></section><section><h3>S'entraîner</h3><ul><li><a href="/epita-revision-site/matieres/asm/quiz/bases/">🧩 Bases : syntaxe, registres, adressage, flags</a></li><li><a href="/epita-revision-site/matieres/asm/quiz/abi/">🧩 ABI System V et syscalls</a></li><li><a href="/epita-revision-site/matieres/asm/quiz/pile/">🧩 La pile : call/ret, stack frame, arguments</a></li><li><a href="/epita-revision-site/matieres/asm/examens/qcm-blanc-1/">⏱ QCM blanc n° 1</a></li></ul></section></nav></aside><div class="subject-main"><article class="notion" data-pagefind-body data-pagefind-filter="Matière:ASM"><header class="page-head"><p class="eyebrow"><a href="/epita-revision-site/matieres/asm/">ASM</a> · Bases : outils, syntaxe, registres, instructions</p><h1>Syntaxes AT&amp;T et Intel</h1><p class="lead">Traduire une instruction entre AT&amp;T (celle du cours) et Intel (celle du manuel) — ordre des opérandes, préfixes, suffixes de taille, accès mémoire.</p><p class="sources"><span class="muted small">Sources :</span><cite class="src ">📄 CM 1 Introduction, slide 16</cite><cite class="src ">📄 CM 2 ABI, slides 9-11</cite><cite class="src src-audio">🎧 audio 2026-10-27 39:42-41:41</cite><cite class="src ">📄 GNU as, i386-Dependent Features</cite></p></header><div class="md"><details class="sec" open><summary><h2 id="deux-syntaxes-mêmes-instructions">Deux syntaxes, mêmes instructions</h2></summary>
+<p>L’assembleur x86-64 s’écrit en syntaxe Intel ou AT&#x26;T. Les deux ont exactement les mêmes possibilités ; le cours (CM, exemples) utilise AT&#x26;T, la moulinette accepte les deux. <cite class="src src-audio">🎧 audio 2026-10-27 39:42</cite> <cite class="src">📄 CM 1, slide 16</cite></p>
+<aside class="callout callout-def">
+<p class="callout-title">📖 Règle d’or</p>
+<p><strong>AT&#x26;T : <code>instruction source, destination</code>.</strong> Intel : <code>instruction destination, source</code>. Le manuel Intel est en syntaxe Intel : pour lire une instruction à deux opérandes, <strong>inverser</strong> l’ordre. <cite class="src">📄 CM 1, slide 16</cite></p>
+</aside>
+</details><details class="sec"><summary><h2 id="tableau-de-traduction">Tableau de traduction</h2></summary>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>AT&#x26;T (cours)</th>
+<th>Intel (manuel)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordre</td>
+<td><code>mov src, dst</code></td>
+<td><code>mov dst, src</code></td>
+</tr>
+<tr>
+<td>Registre</td>
+<td><code>%rax</code></td>
+<td><code>rax</code></td>
+</tr>
+<tr>
+<td>Immédiat</td>
+<td><code>$42</code>, <code>$0x2a</code></td>
+<td><code>42</code>, <code>2Ah</code> / <code>0x2a</code></td>
+</tr>
+<tr>
+<td>Taille</td>
+<td>suffixe : <code>movb</code> <code>movw</code> <code>movl</code> <code>movq</code></td>
+<td><code>BYTE PTR</code>, <code>WORD PTR</code>, <code>DWORD PTR</code>, <code>QWORD PTR</code></td>
+</tr>
+<tr>
+<td>Mémoire</td>
+<td><code>disp(base, index, scale)</code></td>
+<td><code>[base + index*scale + disp]</code></td>
+</tr>
+<tr>
+<td>Saut indirect</td>
+<td><code>call *%rax</code>, <code>jmp *(%rax)</code></td>
+<td><code>call rax</code>, <code>jmp [rax]</code></td>
+</tr>
+</tbody>
+</table>
+<p><cite class="src">📄 GNU as, i386-Dependent Features, « AT&#x26;T Syntax versus Intel Syntax »</cite></p>
+<aside class="callout callout-formule">
+<p class="callout-title">∑ Suffixes de taille (AT&#x26;T)</p>
+<table>
+<thead>
+<tr>
+<th>Suffixe</th>
+<th>Taille</th>
+<th>Type C (ABI)</th>
+<th>Exemple de registre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>b</code> (byte)</td>
+<td>8 bits = 1 octet</td>
+<td><code>char</code></td>
+<td><code>%al</code></td>
+</tr>
+<tr>
+<td><code>w</code> (word)</td>
+<td>16 bits = 2 octets</td>
+<td><code>short</code></td>
+<td><code>%ax</code></td>
+</tr>
+<tr>
+<td><code>l</code> (long)</td>
+<td>32 bits = 4 octets</td>
+<td><code>int</code></td>
+<td><code>%eax</code></td>
+</tr>
+<tr>
+<td><code>q</code> (quad)</td>
+<td>64 bits = 8 octets</td>
+<td><code>long</code>, pointeur</td>
+<td><code>%rax</code></td>
+</tr>
+</tbody>
+</table>
+<p><cite class="src">📄 GNU as, i386-Dependent Features</cite> <cite class="src">📄 ABI System V AMD64, 3.1.2, Figure 3.1</cite></p>
+</aside>
+<p>Le suffixe est facultatif quand un registre fixe la taille (<code>mov %eax, %ebx</code>), mais obligatoire si rien ne la fixe, par exemple un immédiat vers la mémoire : <code>movl $7, (%rsp)</code>. <cite class="src">📄 CM 2, slide 11</cite></p>
+<aside class="callout callout-piege">
+<p class="callout-title">🪤 « word » n’est pas 64 bits</p>
+<p>Chez Intel, un <em>word</em> fait 16 bits, un <em>doubleword</em> 32 bits, un <em>quadword</em> 64 bits (héritage du 8086). Le suffixe <code>l</code> (long) désigne donc 32 bits, pas 64. <cite class="src">📄 Intel SDM Vol. 1, 4.1 Fundamental Data Types</cite></p>
+</aside>
+</details><details class="sec"><summary><h2 id="exemples-du-cours-traduits">Exemples du cours, traduits</h2></summary>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="asm"><code><span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">                                 # AT&#x26;T (CM 2, slide 9) -> Intel</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">movl </span><span style="color:#005CC5;--shiki-dark:#79B8FF">$42</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, %</span><span style="color:#005CC5;--shiki-dark:#79B8FF">edi</span><span style="color:#6A737D;--shiki-dark:#6A737D">                   # mov edi, 42</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">movl </span><span style="color:#005CC5;--shiki-dark:#79B8FF">$21</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, %</span><span style="color:#005CC5;--shiki-dark:#79B8FF">esi</span><span style="color:#6A737D;--shiki-dark:#6A737D">                   # mov esi, 21</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">call</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> my_add                     </span><span style="color:#6A737D;--shiki-dark:#6A737D"> # call my_add</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">addl </span><span style="color:#005CC5;--shiki-dark:#79B8FF">8</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(%</span><span style="color:#005CC5;--shiki-dark:#79B8FF">rsp</span><span style="color:#24292E;--shiki-dark:#E1E4E8">), %</span><span style="color:#005CC5;--shiki-dark:#79B8FF">edi</span><span style="color:#6A737D;--shiki-dark:#6A737D">               # add edi, DWORD PTR [rsp+8]</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">movss</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> .a, %</span><span style="color:#005CC5;--shiki-dark:#79B8FF">xmm0</span><span style="color:#6A737D;--shiki-dark:#6A737D">                  # movss xmm0, DWORD PTR .a</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">subq </span><span style="color:#005CC5;--shiki-dark:#79B8FF">$16</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, %</span><span style="color:#005CC5;--shiki-dark:#79B8FF">rsp</span><span style="color:#6A737D;--shiki-dark:#6A737D">                   # sub rsp, 16</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">movl </span><span style="color:#005CC5;--shiki-dark:#79B8FF">$7</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, (%</span><span style="color:#005CC5;--shiki-dark:#79B8FF">rsp</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)                 </span><span style="color:#6A737D;--shiki-dark:#6A737D"> # mov DWORD PTR [rsp], 7</span></span></code></pre>
+<p><cite class="src">📄 CM 2, slides 9-11</cite></p>
+<aside class="callout callout-exemple">
+<p class="callout-title">✏️ Accès mémoire indexé</p>
+<p><code>mov (%rdi,%rsi,8), %rax</code> (AT&#x26;T) = <code>mov rax, QWORD PTR [rdi + rsi*8]</code> (Intel) : charge 8 octets à l’adresse <code>rdi + 8×rsi</code>, c’est-à-dire <code>matrix[row]</code> si <code>matrix</code> est un <code>int **</code>. <cite class="src">📄 CM 3, slide 19</cite></p>
+</aside>
+</details><details class="sec"><summary><h2 id="extensions-de-signe-et-de-zéro">Extensions de signe et de zéro</h2></summary>
+<p>Les noms diffèrent vraiment entre les deux syntaxes : en AT&#x26;T, on donne deux suffixes (taille source puis taille destination).</p>
+<table>
+<thead>
+<tr>
+<th>AT&#x26;T</th>
+<th>Intel</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>movzbl %al, %eax</code></td>
+<td><code>movzx eax, al</code></td>
+<td>8 → 32 bits, complété par des 0</td>
+</tr>
+<tr>
+<td><code>movsbq %al, %rax</code></td>
+<td><code>movsx rax, al</code></td>
+<td>8 → 64 bits, extension de signe</td>
+</tr>
+<tr>
+<td><code>movslq %esi, %rsi</code></td>
+<td><code>movsxd rsi, esi</code></td>
+<td>32 → 64 bits, extension de signe</td>
+</tr>
+<tr>
+<td><code>cltq</code></td>
+<td><code>cdqe</code></td>
+<td><code>%eax</code> → <code>%rax</code> signé</td>
+</tr>
+<tr>
+<td><code>cqto</code></td>
+<td><code>cqo</code></td>
+<td><code>%rax</code> → <code>%rdx:%rax</code> signé (avant <code>idiv</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><cite class="src">📄 GNU as, i386-Dependent Features, « Instruction Naming »</cite> Exemple du cours : <code>movslq %esi,%rsi</code> convertit l’indice <code>int row</code> en 64 bits avant de s’en servir dans une adresse. <cite class="src">📄 CM 3, slide 19</cite></p>
+<aside class="callout callout-exam">
+<p class="callout-title">🎯 Questions typiques</p>
+<ul>
+<li>« Quelle est la version Intel de <code>movq %rsp, %rbp</code> ? » → <code>mov rbp, rsp</code>.</li>
+<li>« Que vaut <code>%eax</code> après <code>movl $5, %eax ; subl $7, %eax</code> ? » → <code>5 - 7 = -2</code> (on soustrait la <strong>source</strong> à la <strong>destination</strong>).</li>
+<li>Pour <code>cmp</code>, AT&#x26;T <code>cmp %rsi, %rdi</code> calcule <code>rdi - rsi</code> : voir la fiche « Instructions et flags ».</li>
+</ul>
+<p><cite class="src">📄 CM 1, slide 16</cite></p>
+</aside>
+<aside class="callout callout-note">
+<p class="callout-title">📌 Godbolt et gdb</p>
+<p>Godbolt affiche de l’Intel par défaut : décocher « Intel asm syntax » pour voir de l’AT&#x26;T. <cite class="src">📄 CM 1, slide 17</cite> <code>objdump -d</code> affiche de l’AT&#x26;T par défaut (<code>-M intel</code> pour Intel).</p>
+</aside></details></div><footer class="notion-foot" data-pagefind-ignore><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="Z24z6Ox" data-preact-island-id="1" component-url="/epita-revision-site/_astro/MarkSeen.BVvE4BYt.js" component-export="default" renderer-url="/epita-revision-site/_astro/client.DtuSXITU.js" props="{&quot;id&quot;:[0,&quot;asm/syntaxe-att-intel&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;MarkSeen&quot;,&quot;value&quot;:true}" await-children><span class="markseen-placeholder"></span><!--astro:end--></astro-island><p class="row wrap"><span class="muted">S'entraîner :</span><a class="btn small" href="/epita-revision-site/matieres/asm/quiz/bases/">🧩 Bases : syntaxe, registres, adressage, flags</a></p><nav class="prevnext" aria-label="Notions voisines"><a href="/epita-revision-site/matieres/asm/documentation-outils/">← Documentation et outils</a><a href="/epita-revision-site/matieres/asm/registres/">Registres x86-64 et tailles →</a></nav></footer></article></div><aside class="toc" aria-label="Sur cette page"><p class="toc-title">Sur cette page</p><ul><li class="d2"><a href="#deux-syntaxes-mêmes-instructions">Deux syntaxes, mêmes instructions</a></li><li class="d2"><a href="#tableau-de-traduction">Tableau de traduction</a></li><li class="d2"><a href="#exemples-du-cours-traduits">Exemples du cours, traduits</a></li><li class="d2"><a href="#extensions-de-signe-et-de-zéro">Extensions de signe et de zéro</a></li></ul><button type="button" class="btn small ghost" data-toggle-all>Tout déplier</button></aside></div></main><footer class="foot"><p>Synthèses personnelles à partir des cours EPITA (slides, TD, TP, enregistrements). Chaque point cite sa source ; ⚠️ = à vérifier.</p></footer><script type="module" src="/epita-revision-site/_astro/Base.astro_astro_type_script_index_0_lang.Bx4MfTGQ.js"></script></body></html><script type="module">var e=document.querySelector(`[data-sidenav]`),t=document.querySelector(`[data-sidenav-toggle]`);t?.addEventListener(`click`,()=>{let n=e?.classList.toggle(`open`)??!1;t.setAttribute(`aria-expanded`,String(n))});var n=()=>{let e=decodeURIComponent(location.hash.slice(1)),t=e?document.getElementById(e):null;if(!t)return;let n=t.closest(`details`);for(;n;)n.open=!0,n=n.parentElement?.closest(`details`)??null;t.scrollIntoView()};window.addEventListener(`hashchange`,n),n();var r=document.querySelector(`[data-toggle-all]`);r?.addEventListener(`click`,()=>{let e=[...document.querySelectorAll(`details.sec`)],t=!e.every(e=>e.open);e.forEach(e=>e.open=t),r.textContent=t?`Tout replier`:`Tout déplier`});</script>

@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="light dark"><title>Registres préservés (callee-saved / caller-saved) — ASM · Révisions EPITA</title><link rel="icon" type="image/svg+xml" href="/epita-revision-site/favicon.svg"><script>
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('epita-rev:settings:v1') || '{}');
+          var t = s.theme || 'auto';
+          var d = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = d ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/epita-revision-site/_astro/Base.B86m-PQo.css"></head><body><a class="skip" href="#contenu">Aller au contenu</a><header class="topbar"><a class="brand" href="/epita-revision-site/"><span aria-hidden="true">📚</span><span>Révisions EPITA</span></a><nav class="topnav" aria-label="Navigation principale"><a href="/epita-revision-site/matieres/" aria-current="page">Matières</a><a href="/epita-revision-site/revoir/">À revoir <span class="count" data-err-count></span></a><a href="/epita-revision-site/reglages/" aria-label="Réglages"><span class="nav-ico" aria-hidden="true">⚙️</span><span class="nav-lbl">Réglages</span></a></nav><form class="topsearch" action="/epita-revision-site/recherche/" role="search"><input type="search" name="q" placeholder="Rechercher…" aria-label="Rechercher dans le site"></form><a class="icon-btn search-link" href="/epita-revision-site/recherche/" aria-label="Rechercher">🔍</a><button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème" title="Thème : auto / clair / sombre">◐</button></header><main id="contenu"><div class="subject-layout" style="--matiere:#dc2626"><aside class="sidenav" data-sidenav><button type="button" class="sidenav-toggle" aria-expanded="false" data-sidenav-toggle>☰ ASM : sommaire</button><nav class="sidenav-body" aria-label="Sommaire ASM"><a class="sidenav-title" href="/epita-revision-site/matieres/asm/"><span class="dot"></span><span>ASM<small>Assembleur</small></span></a><section><h3>Bases : outils, syntaxe, registres, instructions</h3><ul><li><a href="/epita-revision-site/matieres/asm/documentation-outils/" data-notion-id="asm/documentation-outils">Documentation et outils</a></li><li><a href="/epita-revision-site/matieres/asm/syntaxe-att-intel/" data-notion-id="asm/syntaxe-att-intel">Syntaxes AT&amp;T et Intel</a></li><li><a href="/epita-revision-site/matieres/asm/registres/" data-notion-id="asm/registres">Registres x86-64 et tailles</a></li><li><a href="/epita-revision-site/matieres/asm/adressage/" data-notion-id="asm/adressage">Modes d&#39;adressage et lea</a></li><li><a href="/epita-revision-site/matieres/asm/instructions-flags/" data-notion-id="asm/instructions-flags">Instructions courantes et flags</a></li><li><a href="/epita-revision-site/matieres/asm/directives-gas/" data-notion-id="asm/directives-gas">Structure d&#39;un programme et directives GNU as</a></li></ul></section><section><h3>ABI System V : appels de fonction et syscalls</h3><ul><li><a href="/epita-revision-site/matieres/asm/convention-appel/" data-notion-id="asm/convention-appel">Convention d&#39;appel System V (arguments et retour)</a></li><li><a href="/epita-revision-site/matieres/asm/registres-preserves/" data-notion-id="asm/registres-preserves" aria-current="page">Registres préservés (callee-saved / caller-saved)</a></li><li><a href="/epita-revision-site/matieres/asm/syscalls/" data-notion-id="asm/syscalls">Appels système Linux (syscall)</a></li><li><a href="/epita-revision-site/matieres/asm/initialisation-processus/" data-notion-id="asm/initialisation-processus">Démarrage d&#39;un processus (_start, argc, argv, envp)</a></li></ul></section><section><h3>La pile : call/ret, stack frame, arguments</h3><ul><li><a href="/epita-revision-site/matieres/asm/pile-call-ret/" data-notion-id="asm/pile-call-ret">La pile, push/pop et call/ret</a></li><li><a href="/epita-revision-site/matieres/asm/stack-frame/" data-notion-id="asm/stack-frame">Stack frame, prologue et épilogue</a></li><li><a href="/epita-revision-site/matieres/asm/arguments-pile/" data-notion-id="asm/arguments-pile">Arguments sur la pile et structures</a></li></ul></section><section><h3>S'entraîner</h3><ul><li><a href="/epita-revision-site/matieres/asm/quiz/bases/">🧩 Bases : syntaxe, registres, adressage, flags</a></li><li><a href="/epita-revision-site/matieres/asm/quiz/abi/">🧩 ABI System V et syscalls</a></li><li><a href="/epita-revision-site/matieres/asm/quiz/pile/">🧩 La pile : call/ret, stack frame, arguments</a></li><li><a href="/epita-revision-site/matieres/asm/examens/qcm-blanc-1/">⏱ QCM blanc n° 1</a></li></ul></section></nav></aside><div class="subject-main"><article class="notion" data-pagefind-body data-pagefind-filter="Matière:ASM"><header class="page-head"><p class="eyebrow"><a href="/epita-revision-site/matieres/asm/">ASM</a> · ABI System V : appels de fonction et syscalls</p><h1>Registres préservés (callee-saved / caller-saved)</h1><p class="lead">Qui doit sauvegarder quoi — %rbx, %rsp, %rbp, %r12-%r15 sont préservés par l&#39;appelé ; tous les autres (et tous les %xmm) peuvent être écrasés par un call.</p><p class="sources"><span class="muted small">Sources :</span><cite class="src ">📄 CM 2 ABI, slide 12</cite><cite class="src src-audio">🎧 audio 2026-11-17 20:18-24:21 et 38:07</cite><cite class="src ">📄 ABI System V AMD64, 3.2.1 Registers, Figure 3.4</cite></p></header><div class="md"><details class="sec" open><summary><h2 id="deux-familles-de-registres">Deux familles de registres</h2></summary>
+<aside class="callout callout-def">
+<p class="callout-title">📖 Callee-saved (préservés par l’appelé)</p>
+<p>Un registre <em>callee-saved</em> doit être <strong>sauvegardé avant usage</strong> par une fonction et <strong>restauré avant <code>ret</code></strong>. Pour l’appelant, sa valeur est donc la même avant et après le <code>call</code>. <cite class="src">📄 CM 2, slide 12</cite></p>
+</aside>
+<aside class="callout callout-def">
+<p class="callout-title">📖 Caller-saved (à la charge de l’appelant)</p>
+<p>Un registre <em>caller-saved</em> peut être modifié par n’importe quelle fonction appelée. Si l’appelant tient à sa valeur, <strong>c’est à lui</strong> de la sauvegarder avant le <code>call</code>. <cite class="src">📄 CM 2, slide 12</cite></p>
+</aside>
+<aside class="callout callout-formule">
+<p class="callout-title">∑ La liste à connaître</p>
+<ul>
+<li><strong>Callee-saved</strong> : <code>%rbx</code>, <code>%rsp</code>, <code>%rbp</code>, <code>%r12</code>, <code>%r13</code>, <code>%r14</code>, <code>%r15</code>.</li>
+<li><strong>Caller-saved</strong> : tous les autres (<code>%rax</code>, <code>%rcx</code>, <code>%rdx</code>, <code>%rsi</code>, <code>%rdi</code>, <code>%r8</code>–<code>%r11</code>) <strong>et tous les registres vectoriels</strong> <code>%xmm0</code>–<code>%xmm15</code>.</li>
+</ul>
+<p>La liste complète est la Figure 3.4 « Register Usage » de l’ABI (colonne <em>Preserved across function calls</em>). <cite class="src">📄 CM 2, slide 12</cite> <cite class="src">📄 ABI System V AMD64, 3.2.1, Figure 3.4</cite></p>
+</aside>
+<p>L’ABI le formule ainsi : <code>%rbp</code>, <code>%rbx</code> et <code>%r12</code>–<code>%r15</code> « appartiennent » à la fonction appelante, et la fonction appelée doit préserver leur valeur. <cite class="src">📄 ABI System V AMD64, 3.2.1</cite></p>
+</details><details class="sec" open><summary><h2 id="figure-34-résumée">Figure 3.4 résumée</h2></summary>
+<table>
+<thead>
+<tr>
+<th>Registre</th>
+<th>Usage</th>
+<th>Préservé ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%rax</code></td>
+<td>temporaire ; nb de registres vectoriels (variadiques) ; 1er registre de retour</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>%rbx</code></td>
+<td>callee-saved</td>
+<td><strong>oui</strong></td>
+</tr>
+<tr>
+<td><code>%rcx</code></td>
+<td>4e argument entier</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>%rdx</code></td>
+<td>3e argument ; 2e registre de retour</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>%rsp</code></td>
+<td>pointeur de pile</td>
+<td><strong>oui</strong></td>
+</tr>
+<tr>
+<td><code>%rbp</code></td>
+<td>callee-saved ; pointeur de cadre (optionnel)</td>
+<td><strong>oui</strong></td>
+</tr>
+<tr>
+<td><code>%rsi</code> / <code>%rdi</code></td>
+<td>2e / 1er argument</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>%r8</code> / <code>%r9</code></td>
+<td>5e / 6e argument</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>%r10</code></td>
+<td>temporaire (<em>static chain pointer</em>)</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>%r11</code></td>
+<td>temporaire</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>%r12</code>–<code>%r14</code></td>
+<td>callee-saved</td>
+<td><strong>oui</strong></td>
+</tr>
+<tr>
+<td><code>%r15</code></td>
+<td>callee-saved ; base de la GOT (optionnel)</td>
+<td><strong>oui</strong></td>
+</tr>
+<tr>
+<td><code>%xmm0</code>–<code>%xmm1</code></td>
+<td>arguments et retour flottants</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>%xmm2</code>–<code>%xmm7</code></td>
+<td>arguments flottants</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>%xmm8</code>–<code>%xmm15</code></td>
+<td>temporaires</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>fs</code></td>
+<td>pointeur de thread</td>
+<td>oui</td>
+</tr>
+</tbody>
+</table>
+<p><cite class="src">📄 ABI System V AMD64, 3.2.1, Figure 3.4</cite></p>
+<aside class="callout callout-note">
+<p class="callout-title">📌 Autres règles du §3.2.1</p>
+<ul>
+<li>Le flag de direction <strong>DF</strong> doit être à 0 (sens « avant ») à l’entrée et au retour d’une fonction.</li>
+<li>MXCSR : bits de contrôle préservés, bits d’état non ; mot de contrôle x87 préservé.</li>
+</ul>
+<p><cite class="src">📄 ABI System V AMD64, 3.2.1</cite></p>
+</aside>
+</details><details class="sec" open><summary><h2 id="en-pratique">En pratique</h2></summary>
+<aside class="callout callout-exemple">
+<p class="callout-title">✏️ Sauvegarder les callee-saved utilisés</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="asm"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">func:</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    pushq %</span><span style="color:#005CC5;--shiki-dark:#79B8FF">rbx</span><span style="color:#6A737D;--shiki-dark:#6A737D">           # on va utiliser rbx et r12 : on les sauvegarde</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    pushq %</span><span style="color:#005CC5;--shiki-dark:#79B8FF">r12</span></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    # ... calculs avec rbx et r12 ...</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    popq %</span><span style="color:#005CC5;--shiki-dark:#79B8FF">r12</span><span style="color:#6A737D;--shiki-dark:#6A737D">            # restauration dans l'ordre inverse</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    popq %</span><span style="color:#005CC5;--shiki-dark:#79B8FF">rbx</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    ret</span></span></code></pre>
+<p><cite class="src">📄 CM 3, slide 7</cite></p>
+</aside>
+<aside class="callout callout-piege">
+<p class="callout-title">🪤 La valeur bizarre juste après</p>
+<p><code>call printf</code>
+Une valeur importante dans <code>%rcx</code> (ou <code>%rsi</code>, <code>%r8</code>…) avant <code>call printf</code> peut être détruite : la libc respecte scrupuleusement l’ABI, qui l’autorise à modifier les caller-saved. Sauvegarder avant l’appel (pile, ou un callee-saved comme <code>%rbx</code>). <cite class="src src-audio">🎧 audio 2026-11-17 22:17</cite></p>
+</aside>
+<aside class="callout callout-piege">
+<p class="callout-title">🪤 Ordre de restauration</p>
+<p>La pile est LIFO : on dépile dans l’<strong>ordre inverse</strong> de l’empilement (<code>push %rbx ; push %r12</code> → <code>pop %r12 ; pop %rbx</code>). <cite class="src">📄 CM 3, slide 7</cite></p>
+</aside>
+<aside class="callout callout-tip">
+<p class="callout-title">💡 Différence avec le 68000</p>
+<p>En 68000 (1re année), on sauvegardait tous les registres sauf ceux de retour. En x86-64 System V, seuls <code>%rbx, %rbp, %r12-%r15</code> (et <code>%rsp</code>) sont à la charge de l’appelé. <cite class="src src-audio">🎧 audio 2026-11-17 21:18</cite></p>
+</aside>
+<aside class="callout callout-exam">
+<p class="callout-title">🎯 Vérifié par la moulinette</p>
+<p>À partir du TP 2, les moulinettes vérifient avant et après chaque appel que les callee-saved n’ont pas changé et que la pile est bien alignée. « Un plantage incompréhensible lors d’un appel à la libc, c’est 100 % du temps un problème d’ABI. » <cite class="src src-audio">🎧 audio 2026-11-17 38:07</cite></p>
+</aside>
+<aside class="callout callout-exam">
+<p class="callout-title">🎯 Question type</p>
+<p>« Parmi <code>%rbx</code>, <code>%rcx</code>, <code>%r11</code>, <code>%r12</code>, <code>%xmm6</code>, lesquels sont préservés par un appel de fonction ? » → <code>%rbx</code> et <code>%r12</code>. Piège : <code>%xmm6</code> n’est pas préservé sous System V (il l’est sous l’ABI Windows, hors programme). <cite class="src">📄 ABI System V AMD64, 3.2.1, Figure 3.4</cite></p>
+</aside></details></div><footer class="notion-foot" data-pagefind-ignore><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="1P1DgF" data-preact-island-id="1" component-url="/epita-revision-site/_astro/MarkSeen.BVvE4BYt.js" component-export="default" renderer-url="/epita-revision-site/_astro/client.DtuSXITU.js" props="{&quot;id&quot;:[0,&quot;asm/registres-preserves&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;MarkSeen&quot;,&quot;value&quot;:true}" await-children><span class="markseen-placeholder"></span><!--astro:end--></astro-island><p class="row wrap"><span class="muted">S'entraîner :</span><a class="btn small" href="/epita-revision-site/matieres/asm/quiz/abi/">🧩 ABI System V et syscalls</a></p><nav class="prevnext" aria-label="Notions voisines"><a href="/epita-revision-site/matieres/asm/convention-appel/">← Convention d&#39;appel System V (arguments et retour)</a><a href="/epita-revision-site/matieres/asm/syscalls/">Appels système Linux (syscall) →</a></nav></footer></article></div><aside class="toc" aria-label="Sur cette page"><p class="toc-title">Sur cette page</p><ul><li class="d2"><a href="#deux-familles-de-registres">Deux familles de registres</a></li><li class="d2"><a href="#figure-34-résumée">Figure 3.4 résumée</a></li><li class="d2"><a href="#en-pratique">En pratique</a></li></ul><button type="button" class="btn small ghost" data-toggle-all>Tout déplier</button></aside></div></main><footer class="foot"><p>Synthèses personnelles à partir des cours EPITA (slides, TD, TP, enregistrements). Chaque point cite sa source ; ⚠️ = à vérifier.</p></footer><script type="module" src="/epita-revision-site/_astro/Base.astro_astro_type_script_index_0_lang.Bx4MfTGQ.js"></script></body></html><script type="module">var e=document.querySelector(`[data-sidenav]`),t=document.querySelector(`[data-sidenav-toggle]`);t?.addEventListener(`click`,()=>{let n=e?.classList.toggle(`open`)??!1;t.setAttribute(`aria-expanded`,String(n))});var n=()=>{let e=decodeURIComponent(location.hash.slice(1)),t=e?document.getElementById(e):null;if(!t)return;let n=t.closest(`details`);for(;n;)n.open=!0,n=n.parentElement?.closest(`details`)??null;t.scrollIntoView()};window.addEventListener(`hashchange`,n),n();var r=document.querySelector(`[data-toggle-all]`);r?.addEventListener(`click`,()=>{let e=[...document.querySelectorAll(`details.sec`)],t=!e.every(e=>e.open);e.forEach(e=>e.open=t),r.textContent=t?`Tout replier`:`Tout déplier`});</script>

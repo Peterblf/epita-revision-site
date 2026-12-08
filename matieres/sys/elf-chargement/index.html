@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="light dark"><title>Exécutables ELF et chargement d&#39;un programme — SYS · Révisions EPITA</title><link rel="icon" type="image/svg+xml" href="/epita-revision-site/favicon.svg"><script>
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('epita-rev:settings:v1') || '{}');
+          var t = s.theme || 'auto';
+          var d = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = d ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/epita-revision-site/_astro/Base.B86m-PQo.css"></head><body><a class="skip" href="#contenu">Aller au contenu</a><header class="topbar"><a class="brand" href="/epita-revision-site/"><span aria-hidden="true">📚</span><span>Révisions EPITA</span></a><nav class="topnav" aria-label="Navigation principale"><a href="/epita-revision-site/matieres/" aria-current="page">Matières</a><a href="/epita-revision-site/revoir/">À revoir <span class="count" data-err-count></span></a><a href="/epita-revision-site/reglages/" aria-label="Réglages"><span class="nav-ico" aria-hidden="true">⚙️</span><span class="nav-lbl">Réglages</span></a></nav><form class="topsearch" action="/epita-revision-site/recherche/" role="search"><input type="search" name="q" placeholder="Rechercher…" aria-label="Rechercher dans le site"></form><a class="icon-btn search-link" href="/epita-revision-site/recherche/" aria-label="Rechercher">🔍</a><button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème" title="Thème : auto / clair / sombre">◐</button></header><main id="contenu"><div class="subject-layout" style="--matiere:#2563eb"><aside class="sidenav" data-sidenav><button type="button" class="sidenav-toggle" aria-expanded="false" data-sidenav-toggle>☰ SYS : sommaire</button><nav class="sidenav-body" aria-label="Sommaire SYS"><a class="sidenav-title" href="/epita-revision-site/matieres/sys/"><span class="dot"></span><span>SYS<small>Système</small></span></a><section><h3>Introduction : rôle de l&#39;OS, noyau, appels système (semaine 1)</h3><ul><li><a href="/epita-revision-site/matieres/sys/role-os-noyau/" data-notion-id="sys/role-os-noyau">Rôle de l&#39;OS, noyau et types de noyaux</a></li><li><a href="/epita-revision-site/matieres/sys/interruptions-syscalls/" data-notion-id="sys/interruptions-syscalls">Interruptions, exceptions et appels système</a></li><li><a href="/epita-revision-site/matieres/sys/api-abi-posix-fd/" data-notion-id="sys/api-abi-posix-fd">API, ABI, POSIX et descripteurs de fichiers</a></li></ul></section><section><h3>Processus : ELF, chargement, cycle de vie, IPC (semaine 2)</h3><ul><li><a href="/epita-revision-site/matieres/sys/elf-chargement/" data-notion-id="sys/elf-chargement" aria-current="page">Exécutables ELF et chargement d&#39;un programme</a></li><li><a href="/epita-revision-site/matieres/sys/fork-execve-cycle-vie/" data-notion-id="sys/fork-execve-cycle-vie">init, fork, execve, zombies et démons</a></li><li><a href="/epita-revision-site/matieres/sys/ipc/" data-notion-id="sys/ipc">Communication inter-processus (IPC)</a></li></ul></section><section><h3>Gestion de la mémoire : pagination, page fault (semaine 3)</h3><ul><li><a href="/epita-revision-site/matieres/sys/memoire-virtuelle-pagination/" data-notion-id="sys/memoire-virtuelle-pagination">Mémoire virtuelle, pagination, MMU et TLB</a></li><li><a href="/epita-revision-site/matieres/sys/traduction-adresses/" data-notion-id="sys/traduction-adresses">Traduction d&#39;adresse logique → physique (méthode et exemples)</a></li><li><a href="/epita-revision-site/matieres/sys/page-fault/" data-notion-id="sys/page-fault">Page fault, swap, pagination à la demande, CoW et OOM killer</a></li></ul></section><section><h3>Ordonnancement (semaine 4)</h3><ul><li><a href="/epita-revision-site/matieres/sys/ordonnanceur-etats/" data-notion-id="sys/ordonnanceur-etats">Ordonnanceur, PCB, changement de contexte et états d&#39;une tâche</a></li><li><a href="/epita-revision-site/matieres/sys/algorithmes-ordonnancement/" data-notion-id="sys/algorithmes-ordonnancement">Algorithmes d&#39;ordonnancement (FCFS, Round-Robin, priorités, CFS, temps réel)</a></li></ul></section><section><h3>Systèmes de fichiers (semaine 5)</h3><ul><li><a href="/epita-revision-site/matieres/sys/stockage-partitions/" data-notion-id="sys/stockage-partitions">Stockage secondaire, périphériques bloc et partitions (MBR, GPT)</a></li><li><a href="/epita-revision-site/matieres/sys/systeme-fichiers-inodes/" data-notion-id="sys/systeme-fichiers-inodes">Système de fichiers, superblock, inodes, répertoires et VFS</a></li></ul></section><section><h3>Bonus : exécution asynchrone (threads, synchronisation, epoll)</h3><ul><li><a href="/epita-revision-site/matieres/sys/threads-synchronisation/" data-notion-id="sys/threads-synchronisation">Bonus : threads, synchronisation et E/S multiplexées</a></li></ul></section><section><h3>S'entraîner</h3><ul><li><a href="/epita-revision-site/matieres/sys/quiz/introduction/">🧩 Quiz 1 — OS, noyau, interruptions et appels système</a></li><li><a href="/epita-revision-site/matieres/sys/quiz/processus/">🧩 Quiz 2 — Processus : ELF, fork/execve, zombies, IPC</a></li><li><a href="/epita-revision-site/matieres/sys/quiz/memoire/">🧩 Quiz 3 — Mémoire : pagination, TLB, page faults</a></li><li><a href="/epita-revision-site/matieres/sys/quiz/ordonnancement/">🧩 Quiz 4 — Ordonnancement</a></li><li><a href="/epita-revision-site/matieres/sys/quiz/fichiers/">🧩 Quiz 5 — Stockage et systèmes de fichiers</a></li><li><a href="/epita-revision-site/matieres/sys/quiz/asynchrone/">🧩 Quiz 6 — Bonus : threads, synchronisation, epoll ⚠️</a></li><li><a href="/epita-revision-site/matieres/sys/exercices/">✏️ Exercices corrigés (2)</a></li><li><a href="/epita-revision-site/matieres/sys/examens/blanc-1/">⏱ Examen blanc n° 1 — QCM Moodle Exam (90 min)</a></li></ul></section></nav></aside><div class="subject-main"><article class="notion" data-pagefind-body data-pagefind-filter="Matière:SYS"><header class="page-head"><p class="eyebrow"><a href="/epita-revision-site/matieres/sys/">SYS</a> · Processus : ELF, chargement, cycle de vie, IPC (semaine 2)</p><h1>Exécutables ELF et chargement d&#39;un programme</h1><p class="lead">Unix reconnaît un exécutable à ses premiers octets (shebang ou 0x7F ELF) ; un ELF contient des segments (pour le chargeur) et des sections (pour l&#39;éditeur de liens).</p><p class="sources"><span class="muted small">Sources :</span><cite class="src ">📄 Slides S2 (Process), p. 3-11</cite><cite class="src ">📄 Fiche de cours SYS (plan : ELF, crt0, sections)</cite></p></header><div class="md"><details class="sec" open><summary><h2 id="quest-ce-qui-peut-être-exécuté-">Qu’est-ce qui peut être exécuté ?</h2></summary>
+<table>
+<thead>
+<tr>
+<th>Système</th>
+<th>Comment le type est reconnu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>par l’<strong>extension</strong> (<code>.exe</code>, <code>.bat</code>, <code>.txt</code>) : elle détermine l’interpréteur ou le chargeur</td>
+</tr>
+<tr>
+<td>Unix</td>
+<td>par les <strong>premiers octets</strong> du fichier (l’extension ne compte pas)</td>
+</tr>
+</tbody>
+</table>
+<p><cite class="src">📄 Slides S2 p. 3-4</cite></p>
+<aside class="callout callout-def">
+<p class="callout-title">📖 Shebang et nombre magique</p>
+<ul>
+<li>Script : commence par le <strong>shebang</strong> <code>#!</code> suivi du chemin d’un interpréteur (ex. <code>#!/bin/sh</code>) ; le noyau exécute cet interpréteur.</li>
+<li>Exécutable ELF : commence par le <strong>nombre magique</strong> <code>0x7F 'E' 'L' 'F'</code> ; le noyau lance le <strong>chargeur</strong> (<em>loader</em>).
+<cite class="src">📄 Slides S2 p. 4</cite></li>
+</ul>
+</aside>
+</details><details class="sec"><summary><h2 id="le-format-elf">Le format ELF</h2></summary>
+<aside class="callout callout-def">
+<p class="callout-title">📖 ELF (Executable and Linkable Format)</p>
+<p>Format de fichier de la plupart des Unix (et de systèmes non Unix comme la PlayStation ou certains OS mobiles). Il sert aux <strong>exécutables</strong>, aux <strong>fichiers objets</strong> (<code>.o</code>) et aux <strong>bibliothèques partagées</strong> (<code>.so</code>). <cite class="src">📄 Slides S2 p. 5</cite></p>
+</aside>
+<p>Structure d’un fichier ELF <cite class="src">📄 Slides S2 p. 6</cite> :</p>
+<ol>
+<li><strong>ELF header</strong> : nombre magique + configuration du format ;</li>
+<li><strong>Program header table</strong> : décrit les <strong>segments</strong> ;</li>
+<li>les données (<code>.text</code>, <code>.rodata</code>, <code>.data</code>…) ;</li>
+<li><strong>Section header table</strong> : décrit les <strong>sections</strong>.</li>
+</ol>
+<p>L’en-tête (<code>ElfN_Ehdr</code>, voir <code>man 5 elf</code>) contient notamment <code>e_ident</code> (nombre magique…), <code>e_type</code>, <code>e_machine</code>, <strong><code>e_entry</code></strong> (adresse du point d’entrée), <code>e_phoff</code>/<code>e_phnum</code> (table des segments), <code>e_shoff</code>/<code>e_shnum</code> (table des sections). <cite class="src">📄 Slides S2 p. 7</cite></p>
+</details><details class="sec"><summary><h2 id="segments-et-sections">Segments et sections</h2></summary>
+<aside class="callout callout-def">
+<p class="callout-title">📖 Segment (program header)</p>
+<p>Dit <strong>si</strong> un segment est chargé en mémoire <strong>et où</strong>. Un segment a un type (<code>PT_LOAD</code>, <code>PT_DYNAMIC</code>), un offset et une taille <strong>dans le fichier</strong>, une adresse et une taille <strong>en mémoire</strong> (où le chargeur doit le placer), et des drapeaux. Usage : <strong>au chargement</strong>. <cite class="src">📄 Slides S2 p. 8</cite></p>
+</aside>
+<aside class="callout callout-def">
+<p class="callout-title">📖 Section (section header)</p>
+<p>Bloc du programme contenant un même type de données. Usage : <strong>à l’édition de liens</strong> ; le linker combine les sections des objets pour produire l’exécutable. <cite class="src">📄 Slides S2 p. 9</cite></p>
+</aside>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.text</code></td>
+<td>code exécutable</td>
+</tr>
+<tr>
+<td><code>.data</code></td>
+<td>données <strong>initialisées</strong></td>
+</tr>
+<tr>
+<td><code>.bss</code></td>
+<td>données <strong>non initialisées</strong></td>
+</tr>
+<tr>
+<td><code>.rodata</code></td>
+<td>données en <strong>lecture seule</strong> (ex. chaînes littérales)</td>
+</tr>
+<tr>
+<td><code>.symtab</code></td>
+<td>table des symboles</td>
+</tr>
+<tr>
+<td><code>.strtab</code></td>
+<td>table des chaînes</td>
+</tr>
+</tbody>
+</table>
+<p><cite class="src">📄 Slides S2 p. 9</cite></p>
+<aside class="callout callout-piege">
+<p class="callout-title">🪤 Segments ≠ sections</p>
+<p>Segments → <strong>chargeur</strong> (exécution). Sections → <strong>éditeur de liens</strong> (linking). <code>.bss</code> = non initialisées (pas <code>.data</code>). <cite class="src">📄 Slides S2 p. 8-9</cite></p>
+</aside>
+</details><details class="sec"><summary><h2 id="de-la-source-au-programme-en-mémoire">De la source au programme en mémoire</h2></summary>
+<figure class="graphviz"><svg width="857pt" height="76pt" viewBox="0.00 0.00 857.00 76.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 72.4)">
+<!-- src -->
+<g id="node1" class="node">
+<title>src</title>
+<polygon fill="none" stroke="black" points="54.88,-36 0,-36 0,0 54.88,0 54.88,-36"></polygon>
+<text xml:space="preserve" text-anchor="middle" x="27.44" y="-13.8" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Source</text>
+</g>
+<!-- obj -->
+<g id="node2" class="node">
+<title>obj</title>
+<polygon fill="none" stroke="black" points="244.89,-36 157.74,-36 157.74,0 244.89,0 244.89,-36"></polygon>
+<text xml:space="preserve" text-anchor="middle" x="201.31" y="-13.8" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Fichier objet</text>
+</g>
+<!-- src&#45;&gt;obj -->
+<g id="edge1" class="edge">
+<title>src->obj</title>
+<path fill="none" stroke="black" d="M55.29,-18C79.49,-18 115.79,-18 146.02,-18"></path>
+<polygon fill="black" stroke="black" points="145.76,-21.5 155.76,-18 145.76,-14.5 145.76,-21.5"></polygon>
+<text xml:space="preserve" text-anchor="middle" x="106.31" y="-22.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">compilateur</text>
+</g>
+<!-- exe -->
+<g id="node3" class="node">
+<title>exe</title>
+<polygon fill="none" stroke="black" points="509.29,-36 430.32,-36 430.32,0 509.29,0 509.29,-36"></polygon>
+<text xml:space="preserve" text-anchor="middle" x="469.81" y="-13.8" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Exécutable</text>
+</g>
+<!-- obj&#45;&gt;exe -->
+<g id="edge2" class="edge">
+<title>obj->exe</title>
+<path fill="none" stroke="black" d="M245.13,-18C292.49,-18 368.73,-18 418.8,-18"></path>
+<polygon fill="black" stroke="black" points="418.48,-21.5 428.48,-18 418.48,-14.5 418.48,-21.5"></polygon>
+<text xml:space="preserve" text-anchor="middle" x="337.6" y="-39" font-family="Helvetica,Arial,sans-serif" font-size="14.00">éditeur de liens</text>
+<text xml:space="preserve" text-anchor="middle" x="337.6" y="-22.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">(+ bibliothèques statiques)</text>
+</g>
+<!-- mem -->
+<g id="node4" class="node">
+<title>mem</title>
+<polygon fill="none" stroke="black" points="849.41,-36 697.33,-36 697.33,0 849.41,0 849.41,-36"></polygon>
+<text xml:space="preserve" text-anchor="middle" x="773.37" y="-13.8" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Programme en mémoire</text>
+</g>
+<!-- exe&#45;&gt;mem -->
+<g id="edge3" class="edge">
+<title>exe->mem</title>
+<path fill="none" stroke="black" d="M509.61,-18C553.83,-18 627.48,-18 685.58,-18"></path>
+<polygon fill="black" stroke="black" points="685.46,-21.5 695.46,-18 685.46,-14.5 685.46,-21.5"></polygon>
+<text xml:space="preserve" text-anchor="middle" x="603.31" y="-55.8" font-family="Helvetica,Arial,sans-serif" font-size="14.00">chargeur</text>
+<text xml:space="preserve" text-anchor="middle" x="603.31" y="-39" font-family="Helvetica,Arial,sans-serif" font-size="14.00">(+ chargeur dynamique,</text>
+<text xml:space="preserve" text-anchor="middle" x="603.31" y="-22.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">bibliothèques dynamiques)</text>
+</g>
+</g>
+</svg>
+</figure>
+<p><cite class="src">📄 Slides S2 p. 10</cite></p>
+<aside class="callout callout-def">
+<p class="callout-title">📖 Quand les adresses sont-elles fixées ?</p>
+<ul>
+<li><strong>À la compilation</strong> (code absolu) : déplacer le programme exige de recompiler.</li>
+<li><strong>Au chargement</strong> (code relogeable) : toutes les adresses sont décalées de l’adresse de départ.</li>
+<li><strong>À l’exécution</strong> (code indépendant de la position, <strong>PIC</strong>) : adresses relatives dans un même segment ; pour les autres segments, tables <strong>GOT</strong> (<em>Global Offset Table</em>, <code>.got</code>) et <strong>PLT</strong> (<em>Procedure Linkage Table</em>, <code>.plt</code>). Permet les <strong>bibliothèques dynamiques</strong> et la <strong>randomisation de l’espace d’adressage</strong> (ASLR).
+<cite class="src">📄 Slides S2 p. 10</cite></li>
+</ul>
+</aside>
+</details><details class="sec"><summary><h2 id="crt0">crt0</h2></summary>
+<aside class="callout callout-def">
+<p class="callout-title">📖 crt0 (C runtime 0)</p>
+<p>Petit morceau de code (souvent un <code>.o</code>) lié <strong>avant <code>main</code></strong> comme code de démarrage : quelques lignes d’assembleur d’initialisation et de nettoyage. C’est lui qui appelle <code>main</code> puis <code>exit</code>. <cite class="src">📄 Slides S2 p. 11</cite></p>
+</aside>
+<aside class="callout callout-verif">
+<p class="callout-title">⚠️ À vérifier</p>
+<p>« crt0 appelle <code>main</code> puis <code>exit</code> avec sa valeur de retour » : formulation de connaissance générale ; le prof dit que l’appel à <code>exit</code> est « automatiquement linké avec votre exécutable ». <cite class="src src-audio">🎧 audio 2026-11-10 26:02</cite></p>
+</aside>
+</details><details class="sec"><summary><h2 id="à-retenir-pour-lexamen">À retenir pour l’examen</h2></summary>
+<aside class="callout callout-exam">
+<p class="callout-title">🎯 Conseil examen</p>
+<ul>
+<li>Nombre magique ELF : <code>0x7F 'E' 'L' 'F'</code> ; script : <code>#!</code>.</li>
+<li>ELF = exécutables, objets <strong>et</strong> bibliothèques partagées.</li>
+<li>Sections : <code>.text</code> code, <code>.data</code> initialisées, <code>.bss</code> non initialisées, <code>.rodata</code> lecture seule.</li>
+<li>PIC + GOT/PLT → bibliothèques dynamiques et ASLR.
+<cite class="src">📄 Slides S2 p. 4-10</cite></li>
+</ul>
+</aside></details></div><footer class="notion-foot" data-pagefind-ignore><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="294Gm6" data-preact-island-id="1" component-url="/epita-revision-site/_astro/MarkSeen.BVvE4BYt.js" component-export="default" renderer-url="/epita-revision-site/_astro/client.DtuSXITU.js" props="{&quot;id&quot;:[0,&quot;sys/elf-chargement&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;MarkSeen&quot;,&quot;value&quot;:true}" await-children><span class="markseen-placeholder"></span><!--astro:end--></astro-island><p class="row wrap"><span class="muted">S'entraîner :</span><a class="btn small" href="/epita-revision-site/matieres/sys/quiz/processus/">🧩 Quiz 2 — Processus : ELF, fork/execve, zombies, IPC</a></p><nav class="prevnext" aria-label="Notions voisines"><a href="/epita-revision-site/matieres/sys/api-abi-posix-fd/">← API, ABI, POSIX et descripteurs de fichiers</a><a href="/epita-revision-site/matieres/sys/fork-execve-cycle-vie/">init, fork, execve, zombies et démons →</a></nav></footer></article></div><aside class="toc" aria-label="Sur cette page"><p class="toc-title">Sur cette page</p><ul><li class="d2"><a href="#quest-ce-qui-peut-être-exécuté-">Qu’est-ce qui peut être exécuté ?</a></li><li class="d2"><a href="#le-format-elf">Le format ELF</a></li><li class="d2"><a href="#segments-et-sections">Segments et sections</a></li><li class="d2"><a href="#de-la-source-au-programme-en-mémoire">De la source au programme en mémoire</a></li><li class="d2"><a href="#crt0">crt0</a></li><li class="d2"><a href="#à-retenir-pour-lexamen">À retenir pour l’examen</a></li></ul><button type="button" class="btn small ghost" data-toggle-all>Tout déplier</button></aside></div></main><footer class="foot"><p>Synthèses personnelles à partir des cours EPITA (slides, TD, TP, enregistrements). Chaque point cite sa source ; ⚠️ = à vérifier.</p></footer><script type="module" src="/epita-revision-site/_astro/Base.astro_astro_type_script_index_0_lang.Bx4MfTGQ.js"></script></body></html><script type="module">var e=document.querySelector(`[data-sidenav]`),t=document.querySelector(`[data-sidenav-toggle]`);t?.addEventListener(`click`,()=>{let n=e?.classList.toggle(`open`)??!1;t.setAttribute(`aria-expanded`,String(n))});var n=()=>{let e=decodeURIComponent(location.hash.slice(1)),t=e?document.getElementById(e):null;if(!t)return;let n=t.closest(`details`);for(;n;)n.open=!0,n=n.parentElement?.closest(`details`)??null;t.scrollIntoView()};window.addEventListener(`hashchange`,n),n();var r=document.querySelector(`[data-toggle-all]`);r?.addEventListener(`click`,()=>{let e=[...document.querySelectorAll(`details.sec`)],t=!e.every(e=>e.open);e.forEach(e=>e.open=t),r.textContent=t?`Tout replier`:`Tout déplier`});</script>

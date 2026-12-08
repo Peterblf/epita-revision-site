@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="light dark"><title>Bonus : threads, synchronisation et E/S multiplexées — SYS · Révisions EPITA</title><link rel="icon" type="image/svg+xml" href="/epita-revision-site/favicon.svg"><script>
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('epita-rev:settings:v1') || '{}');
+          var t = s.theme || 'auto';
+          var d = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = d ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/epita-revision-site/_astro/Base.B86m-PQo.css"></head><body><a class="skip" href="#contenu">Aller au contenu</a><header class="topbar"><a class="brand" href="/epita-revision-site/"><span aria-hidden="true">📚</span><span>Révisions EPITA</span></a><nav class="topnav" aria-label="Navigation principale"><a href="/epita-revision-site/matieres/" aria-current="page">Matières</a><a href="/epita-revision-site/revoir/">À revoir <span class="count" data-err-count></span></a><a href="/epita-revision-site/reglages/" aria-label="Réglages"><span class="nav-ico" aria-hidden="true">⚙️</span><span class="nav-lbl">Réglages</span></a></nav><form class="topsearch" action="/epita-revision-site/recherche/" role="search"><input type="search" name="q" placeholder="Rechercher…" aria-label="Rechercher dans le site"></form><a class="icon-btn search-link" href="/epita-revision-site/recherche/" aria-label="Rechercher">🔍</a><button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème" title="Thème : auto / clair / sombre">◐</button></header><main id="contenu"><div class="subject-layout" style="--matiere:#2563eb"><aside class="sidenav" data-sidenav><button type="button" class="sidenav-toggle" aria-expanded="false" data-sidenav-toggle>☰ SYS : sommaire</button><nav class="sidenav-body" aria-label="Sommaire SYS"><a class="sidenav-title" href="/epita-revision-site/matieres/sys/"><span class="dot"></span><span>SYS<small>Système</small></span></a><section><h3>Introduction : rôle de l&#39;OS, noyau, appels système (semaine 1)</h3><ul><li><a href="/epita-revision-site/matieres/sys/role-os-noyau/" data-notion-id="sys/role-os-noyau">Rôle de l&#39;OS, noyau et types de noyaux</a></li><li><a href="/epita-revision-site/matieres/sys/interruptions-syscalls/" data-notion-id="sys/interruptions-syscalls">Interruptions, exceptions et appels système</a></li><li><a href="/epita-revision-site/matieres/sys/api-abi-posix-fd/" data-notion-id="sys/api-abi-posix-fd">API, ABI, POSIX et descripteurs de fichiers</a></li></ul></section><section><h3>Processus : ELF, chargement, cycle de vie, IPC (semaine 2)</h3><ul><li><a href="/epita-revision-site/matieres/sys/elf-chargement/" data-notion-id="sys/elf-chargement">Exécutables ELF et chargement d&#39;un programme</a></li><li><a href="/epita-revision-site/matieres/sys/fork-execve-cycle-vie/" data-notion-id="sys/fork-execve-cycle-vie">init, fork, execve, zombies et démons</a></li><li><a href="/epita-revision-site/matieres/sys/ipc/" data-notion-id="sys/ipc">Communication inter-processus (IPC)</a></li></ul></section><section><h3>Gestion de la mémoire : pagination, page fault (semaine 3)</h3><ul><li><a href="/epita-revision-site/matieres/sys/memoire-virtuelle-pagination/" data-notion-id="sys/memoire-virtuelle-pagination">Mémoire virtuelle, pagination, MMU et TLB</a></li><li><a href="/epita-revision-site/matieres/sys/traduction-adresses/" data-notion-id="sys/traduction-adresses">Traduction d&#39;adresse logique → physique (méthode et exemples)</a></li><li><a href="/epita-revision-site/matieres/sys/page-fault/" data-notion-id="sys/page-fault">Page fault, swap, pagination à la demande, CoW et OOM killer</a></li></ul></section><section><h3>Ordonnancement (semaine 4)</h3><ul><li><a href="/epita-revision-site/matieres/sys/ordonnanceur-etats/" data-notion-id="sys/ordonnanceur-etats">Ordonnanceur, PCB, changement de contexte et états d&#39;une tâche</a></li><li><a href="/epita-revision-site/matieres/sys/algorithmes-ordonnancement/" data-notion-id="sys/algorithmes-ordonnancement">Algorithmes d&#39;ordonnancement (FCFS, Round-Robin, priorités, CFS, temps réel)</a></li></ul></section><section><h3>Systèmes de fichiers (semaine 5)</h3><ul><li><a href="/epita-revision-site/matieres/sys/stockage-partitions/" data-notion-id="sys/stockage-partitions">Stockage secondaire, périphériques bloc et partitions (MBR, GPT)</a></li><li><a href="/epita-revision-site/matieres/sys/systeme-fichiers-inodes/" data-notion-id="sys/systeme-fichiers-inodes">Système de fichiers, superblock, inodes, répertoires et VFS</a></li></ul></section><section><h3>Bonus : exécution asynchrone (threads, synchronisation, epoll)</h3><ul><li><a href="/epita-revision-site/matieres/sys/threads-synchronisation/" data-notion-id="sys/threads-synchronisation" aria-current="page">Bonus : threads, synchronisation et E/S multiplexées</a></li></ul></section><section><h3>S'entraîner</h3><ul><li><a href="/epita-revision-site/matieres/sys/quiz/introduction/">🧩 Quiz 1 — OS, noyau, interruptions et appels système</a></li><li><a href="/epita-revision-site/matieres/sys/quiz/processus/">🧩 Quiz 2 — Processus : ELF, fork/execve, zombies, IPC</a></li><li><a href="/epita-revision-site/matieres/sys/quiz/memoire/">🧩 Quiz 3 — Mémoire : pagination, TLB, page faults</a></li><li><a href="/epita-revision-site/matieres/sys/quiz/ordonnancement/">🧩 Quiz 4 — Ordonnancement</a></li><li><a href="/epita-revision-site/matieres/sys/quiz/fichiers/">🧩 Quiz 5 — Stockage et systèmes de fichiers</a></li><li><a href="/epita-revision-site/matieres/sys/quiz/asynchrone/">🧩 Quiz 6 — Bonus : threads, synchronisation, epoll ⚠️</a></li><li><a href="/epita-revision-site/matieres/sys/exercices/">✏️ Exercices corrigés (2)</a></li><li><a href="/epita-revision-site/matieres/sys/examens/blanc-1/">⏱ Examen blanc n° 1 — QCM Moodle Exam (90 min)</a></li></ul></section></nav></aside><div class="subject-main"><article class="notion" data-pagefind-body data-pagefind-filter="Matière:SYS"><header class="page-head"><p class="eyebrow"><a href="/epita-revision-site/matieres/sys/">SYS</a> · Bonus : exécution asynchrone (threads, synchronisation, epoll)</p><h1>Bonus : threads, synchronisation et E/S multiplexées</h1><p class="lead">Les threads d&#39;un processus partagent mémoire, code et fd mais ont chacun leur pile ; mutex, sémaphores et atomiques évitent les conditions de course ; select/poll sont en O(n), epoll en O(1).</p><p class="tag warn">Brouillon : fiche incomplète</p><p class="sources"><span class="muted small">Sources :</span><cite class="src ">📄 Slides Bonus (Asynchronous Execution), p. 2-24</cite><cite class="src src-audio">🎧 audio 2026-11-10 27:11-28:05</cite><cite class="src ">📄 Fiche de cours SYS (plan : Thread, epoll, Mutex/Semaphore/Spin-lock)</cite></p></header><div class="md"><aside class="callout callout-verif">
+<p class="callout-title">⚠️ Programme</p>
+<p>Ce chapitre est un <strong>bonus</strong>, absent de la page « Planning » : il est peut-être hors programme. Mais la fiche de cours cite threads, mutex, sémaphores et epoll, et une question sur les threads a été posée en cours. <cite class="src">📄 Fiche de cours SYS</cite> <cite class="src src-audio">🎧 audio 2026-11-10 27:11</cite></p>
+</aside>
+<details class="sec" open><summary><h2 id="threads">Threads</h2></summary>
+<aside class="callout callout-def">
+<p class="callout-title">📖 Thread</p>
+<p>Un processus peut avoir <strong>plusieurs fils d’exécution</strong> ; sur un CPU multicœur, ils s’exécutent en parallèle. <cite class="src">📄 Slides Bonus p. 4</cite></p>
+</aside>
+<table>
+<thead>
+<tr>
+<th>Partagé entre les threads</th>
+<th>Propre à chaque thread</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>le programme (code)</td>
+<td>l’<strong>identifiant</strong> (TID)</td>
+</tr>
+<tr>
+<td>la <strong>mémoire</strong></td>
+<td>la <strong>pile</strong></td>
+</tr>
+<tr>
+<td>PID, PPID, group ID…</td>
+<td><code>errno</code></td>
+</tr>
+<tr>
+<td>les <strong>descripteurs de fichiers</strong> ouverts</td>
+<td>(registres, état d’ordonnancement)</td>
+</tr>
+<tr>
+<td>la valeur <em>nice</em></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><cite class="src">📄 Slides Bonus p. 5</cite></p>
+<aside class="callout callout-exam">
+<p class="callout-title">🎯 QCM fait en cours sur les threads</p>
+<p>Chaque thread a sa propre mémoire → <strong>faux</strong> (mémoire partagée) ; chaque thread a sa propre <strong>pile</strong> → <strong>vrai</strong> (sinon pas d’appels de fonctions indépendants) ; chaque thread a une copie du code → <strong>faux</strong>. À l’inverse, deux <strong>processus</strong> (après <code>fork</code>) ont chacun leur espace mémoire. <cite class="src src-audio">🎧 audio 2026-11-10 27:11-28:05</cite></p>
+</aside>
+<p>API POSIX : <code>pthread_create(&#x26;thread, attr, start, arg)</code>. Un thread se termine quand il <strong>revient</strong> de sa fonction, appelle <strong><code>pthread_exit()</code></strong>, est <strong>annulé</strong> (<code>pthread_cancel()</code>), ou quand le thread principal appelle <code>exit()</code> ou revient de <code>main</code>. <strong><code>pthread_join()</code></strong> attend la fin d’un thread. <cite class="src">📄 Slides Bonus p. 6-7</cite></p>
+</details><details class="sec" open><summary><h2 id="conditions-de-course">Conditions de course</h2></summary>
+<aside class="callout callout-exemple">
+<p class="callout-title">✏️ Compteur partagé</p>
+<p>5 threads font chacun 100 000 fois <code>shared_counter++</code> : on obtient par exemple 198 868 au lieu de 500 000, car <code>++</code> n’est pas atomique (lecture, incrément, écriture peuvent s’entrelacer). <cite class="src">📄 Slides Bonus p. 9</cite></p>
+</aside>
+<p>Correctifs vus en cours <cite class="src">📄 Slides Bonus p. 10-12</cite> :</p>
+<ul>
+<li><strong>type atomique</strong> (<code>#include &#x3C;stdatomic.h></code>, <code>atomic_int</code>) : une opération atomique se termine avant qu’une autre ne commence → 500 000 ;</li>
+<li><strong>mutex</strong> (<em>mutual exclusion lock</em>) : <code>pthread_mutex_init</code>, <code>pthread_mutex_lock</code> (bloquant), <code>pthread_mutex_trylock</code> (non bloquant), <code>pthread_mutex_unlock</code>, <code>pthread_mutex_destroy</code>.</li>
+</ul>
+<aside class="callout callout-piege">
+<p class="callout-title">🪤 Interblocage (deadlock)</p>
+<p>Le thread A tient <code>mutex1</code> et attend <code>mutex2</code> pendant que B tient <code>mutex2</code> et attend <code>mutex1</code> : chacun attend l’autre indéfiniment. <cite class="src">📄 Slides Bonus p. 13</cite></p>
+</aside>
+<aside class="callout callout-verif">
+<p class="callout-title">⚠️ À vérifier</p>
+<p>Le texte extrait de la slide p. 13 est ambigu sur l’ordre des verrous du thread B ; l’interblocage suppose des <strong>ordres opposés</strong> (A : 1 puis 2 ; B : 2 puis 1). Remède usuel (connaissance générale) : toujours prendre les verrous dans le même ordre. <cite class="src">📄 Slides Bonus p. 13</cite></p>
+</aside>
+<aside class="callout callout-def">
+<p class="callout-title">📖 Sémaphore</p>
+<p><strong>Entier partagé, maintenu par le noyau</strong>, modifié atomiquement, partageable entre threads <strong>et</strong> processus ; il compte un « stock » de ressources. <code>sem_init(sem, pshared, value)</code>, <strong><code>sem_wait</code></strong> (décrémente, <strong>bloque si 0</strong>), <strong><code>sem_post</code></strong> (incrémente), <code>sem_destroy</code>. Exemple : un parking de 2 places ; le 3e processus bloque dans <code>sem_wait</code> jusqu’à ce qu’une place se libère. <cite class="src">📄 Slides Bonus p. 14-15</cite></p>
+</aside>
+</details><details class="sec" open><summary><h2 id="es-bloquantes-et-multiplexage">E/S bloquantes et multiplexage</h2></summary>
+<p><code>read</code>/<code>write</code> <strong>bloquent</strong> en attendant des données ou de la place (ex. pipes). Avec <code>O_NONBLOCK</code>, il faut vérifier régulièrement : intervalle trop long → temps perdu, trop court → CPU gaspillé ; inefficace avec beaucoup de fd. <cite class="src">📄 Slides Bonus p. 16</cite></p>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Principe</th>
+<th>Coût</th>
+<th>Portabilité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>select(2)</code></td>
+<td>surveille plusieurs fd (<code>fd_set</code>, <code>FD_SET</code>, <code>FD_ISSET</code>…) ; limité à <code>FD_SETSIZE</code></td>
+<td><strong>O(n)</strong></td>
+<td>POSIX</td>
+</tr>
+<tr>
+<td><code>poll(2)</code></td>
+<td>tableau de <code>struct pollfd</code> (<code>events</code>/<code>revents</code>, <code>POLLIN</code>, <code>POLLOUT</code>)</td>
+<td><strong>O(n)</strong></td>
+<td>POSIX</td>
+</tr>
+<tr>
+<td><code>epoll</code></td>
+<td><code>epoll_create1</code>, <code>epoll_ctl</code> (ADD/MOD/DEL), <code>epoll_wait</code> ; par notifications</td>
+<td><strong>O(1)</strong></td>
+<td><strong>Linux seulement</strong> (BSD : <code>kqueue</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><code>epoll</code> a été conçu pour le problème <strong>C10K</strong> (plus de 10 000 connexions simultanées). <cite class="src">📄 Slides Bonus p. 17-23</cite></p></details></div><footer class="notion-foot" data-pagefind-ignore><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="ZDqUD8" data-preact-island-id="1" component-url="/epita-revision-site/_astro/MarkSeen.BVvE4BYt.js" component-export="default" renderer-url="/epita-revision-site/_astro/client.DtuSXITU.js" props="{&quot;id&quot;:[0,&quot;sys/threads-synchronisation&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;MarkSeen&quot;,&quot;value&quot;:true}" await-children><span class="markseen-placeholder"></span><!--astro:end--></astro-island><p class="row wrap"><span class="muted">S'entraîner :</span><a class="btn small" href="/epita-revision-site/matieres/sys/quiz/asynchrone/">🧩 Quiz 6 — Bonus : threads, synchronisation, epoll ⚠️</a></p><nav class="prevnext" aria-label="Notions voisines"><a href="/epita-revision-site/matieres/sys/systeme-fichiers-inodes/">← Système de fichiers, superblock, inodes, répertoires et VFS</a><span></span></nav></footer></article></div><aside class="toc" aria-label="Sur cette page"><p class="toc-title">Sur cette page</p><ul><li class="d2"><a href="#threads">Threads</a></li><li class="d2"><a href="#conditions-de-course">Conditions de course</a></li><li class="d2"><a href="#es-bloquantes-et-multiplexage">E/S bloquantes et multiplexage</a></li></ul><button type="button" class="btn small ghost" data-toggle-all>Tout déplier</button></aside></div></main><footer class="foot"><p>Synthèses personnelles à partir des cours EPITA (slides, TD, TP, enregistrements). Chaque point cite sa source ; ⚠️ = à vérifier.</p></footer><script type="module" src="/epita-revision-site/_astro/Base.astro_astro_type_script_index_0_lang.Bx4MfTGQ.js"></script></body></html><script type="module">var e=document.querySelector(`[data-sidenav]`),t=document.querySelector(`[data-sidenav-toggle]`);t?.addEventListener(`click`,()=>{let n=e?.classList.toggle(`open`)??!1;t.setAttribute(`aria-expanded`,String(n))});var n=()=>{let e=decodeURIComponent(location.hash.slice(1)),t=e?document.getElementById(e):null;if(!t)return;let n=t.closest(`details`);for(;n;)n.open=!0,n=n.parentElement?.closest(`details`)??null;t.scrollIntoView()};window.addEventListener(`hashchange`,n),n();var r=document.querySelector(`[data-toggle-all]`);r?.addEventListener(`click`,()=>{let e=[...document.querySelectorAll(`details.sec`)],t=!e.every(e=>e.open);e.forEach(e=>e.open=t),r.textContent=t?`Tout replier`:`Tout déplier`});</script>
